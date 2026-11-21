@@ -408,6 +408,10 @@ pre.code.wrap{white-space:pre-wrap;word-break:break-all}
     <div class="stepbox"><div class="sn">04</div><h4>預覽工具（建議）</h4><p>擴充套件搜尋 <code>Live Server</code> 安裝</p></div>
   </div>
   <div class="note"><b>學校電腦裝不了？</b>繼續用 vscode.dev 完成本週作業，評量③一樣可以繳交。差別只在每次都要重新開啟資料夾。</div>
+  <div class="grid2">
+    <div class="note"><b>第一次開啟跳出 Copilot 登入視窗或右側 Chat 面板？</b>直接關掉就好，這門課不需要登入。</div>
+    <div class="note"><b>裝了中文套件，還有少數選單是英文？</b>語言套件的更新比 VS Code 慢，新功能的選單會先顯示英文，屬於正常現象。</div>
+  </div>
 </section>
 
 <section class="slide" data-toc="11.5 專案資料夾長這樣" data-n="11.5">
@@ -441,12 +445,12 @@ pre.code.wrap{white-space:pre-wrap;word-break:break-all}
   <p class="lead">請暫停影片，跟著做。</p>
   <ul class="chk card mini">
     <li><b>先開啟副檔名顯示</b>：檔案總管 → 檢視 → 顯示 → 勾「副檔名」</li>
-    <li>在「文件」裡新增資料夾 <code>my-site</code></li>
+    <li>在「文件」裡新增資料夾 <code>my-site</code>（<b>先切換成英文輸入</b>，中文輸入法可能把 <code>my-site</code> 打成 <code>mys-ite</code>）</li>
     <li>對 W10 下載的 <code>stitch_.zip</code> 按右鍵 → <b>全部解壓縮</b>，得到 <code>code.html</code>、<code>DESIGN.md</code>、<code>screen.png</code></li>
     <li>三個檔案搬進 <code>my-site</code>，把 <b><code>code.html</code> 改名為 <code>index.html</code></b></li>
     <li>新增 <code>images</code> 資料夾（有圖片就放進去）</li>
     <li>VS Code → 檔案 → <b>開啟資料夾</b> → 選 <code>my-site</code></li>
-    <li>對 <code>index.html</code> 按右鍵 → Open with Live Server（或直接雙擊用瀏覽器開）</li>
+    <li>對 <code>index.html</code> 按右鍵 → Open with Live Server（或直接雙擊用瀏覽器開）；第一次會跳出 Windows 防火牆詢問，按「允許」</li>
     <li>按 <span class="kbd">Shift</span>+<span class="kbd">Alt</span>+<span class="kbd">F</span> 自動排版，擠成一團的程式碼會變整齊</li>
     <li>截圖左側的檔案總管（評量③要交）</li>
   </ul>
@@ -507,16 +511,16 @@ pre.code.wrap{white-space:pre-wrap;word-break:break-all}
 <span class="c-tag">&lt;link</span> <span class="c-attr">rel</span>=<span class="c-val">"stylesheet"</span> <span class="c-attr">href</span>=<span class="c-val">"https://fonts.googleapis.com/css2?family=Iansui&amp;display=swap"</span><span class="c-tag">&gt;</span></pre></div>
     <div class="stepbox"><div class="sn">② 指定</div><h4>只在 fontFamily 裡「取代」</h4>
       <ol class="mini" style="padding-left:1.3em">
-        <li>用滑鼠選取 <code>fontFamily: {</code> 到對應 <code>}</code> 的整段</li>
+        <li>用滑鼠選取 <code>fontFamily: {</code> 到對應 <code>}</code> 的整段（如果擠成很長的一行，先按 <span class="kbd">Alt</span>+<span class="kbd">Z</span> 開啟自動換行，才看得到整段）</li>
         <li>按 <span class="kbd">Ctrl</span>+<span class="kbd">H</span>，再按 <span class="kbd">Alt</span>+<span class="kbd">L</span>（在選取範圍中尋找）</li>
-        <li>填入下面兩行，按「全部取代」</li>
+        <li>填入下面兩行，先看搜尋框顯示找到幾處，再按「全部取代」</li>
       </ol>
 <pre class="code wrap"><span class="c-cm">尋找：</span>"]
 <span class="c-cm">取代：</span>", "Iansui"]</pre>
-      <p class="mini">每一行結尾的 <code>"]</code> 都會變成 <code>", "Iansui"]</code>，等於幫每一道菜加上芫荽當第二志願。</p></div>
+      <p class="mini">每一個 <code>"]</code> 都會變成 <code>", "Iansui"]</code>，等於幫每一道菜加上芫荽當第二志願。</p></div>
   </div>
-  <div class="note"><b>取代後檢查一件事：</b>如果某一行原本最後是 <code>"sans-serif"</code>（桌機版常見），取代後會變成 <code>["Plus Jakarta Sans", "sans-serif", "Iansui"]</code>。<code>sans-serif</code> 就是點餐裡的「隨便」，排在它後面的永遠輪不到，<b>要把 <code>"Iansui"</code> 移到 <code>"sans-serif"</code> 前面</b>：<code>["Plus Jakarta Sans", "Iansui", "sans-serif"]</code>。</div>
-  <div class="ai-callout"><b>為什麼要先選取範圍：</b>只在 <code>fontFamily</code> 這一段裡取代，就不會誤改到檔案其他地方。取代後左下角顯示的處數，應該等於 <code>fontFamily</code> 的行數（手機版範例檔 11 處，桌機版只有 1 處）。</div>
+  <div class="note"><b>取代後檢查一件事：</b>如果某個字型角色原本最後是 <code>"sans-serif"</code>（桌機版常見），取代後會變成 <code>["Plus Jakarta Sans", "sans-serif", "Iansui"]</code>。<code>sans-serif</code> 就是點餐裡的「隨便」，排在它後面的永遠輪不到，<b>要把 <code>"Iansui"</code> 移到 <code>"sans-serif"</code> 前面</b>：<code>["Plus Jakarta Sans", "Iansui", "sans-serif"]</code>。</div>
+  <div class="ai-callout"><b>為什麼要先選取範圍：</b>只在 <code>fontFamily</code> 這一段裡取代，就不會誤改到檔案其他地方。按「全部取代」之前，搜尋框顯示的處數應該等於 <code>fontFamily</code> 裡字型角色的數量（手機版範例檔 11 處，桌機版只有 1 處）。取代完成後 VS Code 不會另外跳出訊息，直接看程式碼確認即可。</div>
   <div class="good"><b>想讓英文也用芫荽？</b>把 <code>"Iansui"</code> 改排在第一位就好。但英文維持原本的設計字型、中文用芫荽，通常是比較好看的中英混排。</div>
 </section>
 
@@ -529,8 +533,8 @@ pre.code.wrap{white-space:pre-wrap;word-break:break-all}
     <li><b>修改後</b>截圖，兩張放在一起比對</li>
   </ul>
   <div class="grid2">
-    <div class="note"><b>畫面完全沒變？</b>依序檢查：① <code>&lt;link&gt;</code> 網址有沒有打錯 ② 按 <span class="kbd">Ctrl</span>+<span class="kbd">F</span> 搜尋 <code>Iansui</code>，fontFamily 每一行都要有，而且要排在 <code>"sans-serif"</code> 前面 ③ 有沒有存檔，再按 <span class="kbd">Ctrl</span>+<span class="kbd">F5</span> 強制重新整理。</div>
-    <div class="note"><b>顯示「取代了 0 處」？</b>① 沒按 <span class="kbd">Alt</span>+<span class="kbd">L</span> 或沒先選取 ② 你的檔案用的是單引號：改成尋找 <code>']</code>、取代成 <code>', 'Iansui']</code>。</div>
+    <div class="note"><b>畫面完全沒變？</b>依序檢查：① <code>&lt;link&gt;</code> 網址有沒有打錯 ② 按 <span class="kbd">Ctrl</span>+<span class="kbd">F</span> 搜尋 <code>Iansui</code>，fontFamily 的每個字型角色都要有，而且要排在 <code>"sans-serif"</code> 前面 ③ 有沒有存檔，再按 <span class="kbd">Ctrl</span>+<span class="kbd">F5</span> 強制重新整理。</div>
+    <div class="note"><b>搜尋框顯示「沒有結果」？</b>① 沒按 <span class="kbd">Alt</span>+<span class="kbd">L</span> 或沒先選取 ② 你的檔案用的是單引號：改成尋找 <code>']</code>、取代成 <code>', 'Iansui']</code>。</div>
   </div>
   <div class="flat">
     <h3 class="sec"><span>設計判斷：芫荽適合放哪裡？</span></h3>
