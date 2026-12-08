@@ -355,7 +355,7 @@ pre.code.wrap{white-space:pre-wrap;word-break:break-all}
 <section class="slide" data-toc="13.0 本單元目錄" data-n="13.0">
   <div class="eyebrow"><span class="num">13.0</span><span class="kicker">Unit Map</span></div>
   <h2 class="title">本單元目錄</h2>
-  <p class="lead">這週把 Stitch 的版型搬進 Figma：<b>修改畫面、串連結、做手機版</b>，再挑一兩處改回你的 <code>index.html</code>。</p>
+  <p class="lead">這週讓你的網頁在<b>手機和電腦上都好看</b>：先用 Figma 決定要長怎樣，再請 AI Studio 改好 <code>index.html</code>，下週直接上線。</p>
   <div class="toc" id="toc"></div>
 </section>
 
@@ -363,42 +363,56 @@ pre.code.wrap{white-space:pre-wrap;word-break:break-all}
   <div class="eyebrow"><span class="num">13.1</span><span class="kicker">Goals</span></div>
   <h2 class="title">看完這支影片，你能夠……</h2>
   <div class="grid2">
-    <div class="flat"><span class="pill f2f">應用</span><p>把 Stitch 版型<b>轉進 Figma</b>，修改文字、顏色、圖片、間距</p></div>
-    <div class="flat"><span class="pill f2f">應用</span><p>在 Figma <b>串連結</b>，做出點得動的原型</p></div>
-    <div class="flat"><span class="pill exam">分析</span><p>比較桌機版與手機版，說出一個<b>視覺痛點</b></p></div>
-    <div class="flat"><span class="pill f2f">應用</span><p>把修改<b>帶回 index.html</b>，並把圖片存進自己的資料夾</p></div>
+    <div class="flat"><span class="pill f2f">應用</span><p>把 Stitch 版型<b>轉進 Figma</b> 調整，做出手機、電腦兩種版面</p></div>
+    <div class="flat"><span class="pill exam">分析</span><p>說出一個<b>視覺痛點</b>，寫成清楚的「點餐單」</p></div>
+    <div class="flat"><span class="pill f2f">應用</span><p>用<b>有限制的提示詞</b>，請 AI Studio 幫網頁加上自適應</p></div>
+    <div class="flat"><span class="pill exam">評估</span><p><b>驗收</b> AI 的成果，並把圖片搬回自己的資料夾</p></div>
   </div>
 </section>
 
-<section class="slide" data-toc="13.2 開場：點下去會去哪裡？" data-n="13.2">
+<section class="slide" data-toc="13.2 開場：老闆用電腦打開網頁" data-n="13.2">
   <div class="eyebrow"><span class="num">13.2</span><span class="kicker">Scenario</span></div>
-  <h2 class="title">老闆問：「這個按鈕點下去，會去哪裡？」</h2>
-  <p class="lead">你把十二席拉麵的首頁截圖傳給老闆。他看了很喜歡，接著連問三句：</p>
-  <div class="grid3">
-    <div class="card"><p>「『看菜單』<b>點下去會去哪</b>？」</p></div>
-    <div class="card"><p>「標題可以<b>再大一點</b>嗎？」</p></div>
-    <div class="card"><p>「客人<b>用手機</b>看，會長怎樣？」</p></div>
+  <h2 class="title">老闆用電腦打開你的網頁</h2>
+  <p class="lead">十二席拉麵的首頁在手機上很漂亮。老闆回到店裡，用電腦打開：</p>
+  <div class="compare">
+    <div class="card ok"><div class="tag" style="color:var(--ok)">手機</div><p>一道拉麵一張卡片，往下滑剛剛好。</p></div>
+    <div class="card bad"><div class="tag brand">電腦</div><p>卡片被拉得好寬，拉麵照片變成細長條，上下都被切掉。</p></div>
   </div>
-  <div class="ai-callout"><b>截圖回答不了這三題。</b>老闆需要一份「點得動、改得快」的試用版。這就是 Figma 的工作。</div>
+  <div class="ai-callout"><b>網頁沒有壞</b>，只是它只準備了一種碗。同一碗湯，要能倒進大小不同的碗，這叫做<b>自適應（RWD）</b>。換排版的那個寬度，叫做<b>斷點</b>。</div>
 </section>
 
-<section class="slide" data-toc="13.3 Figma 是試菜間" data-n="13.3">
+<section class="slide" data-toc="13.3 試菜、點餐、出菜、驗菜" data-n="13.3">
   <div class="eyebrow"><span class="num">13.3</span><span class="kicker">Metaphor</span></div>
-  <h2 class="title">Figma 是試菜間，index.html 才是上桌的菜</h2>
+  <h2 class="title">Figma 試菜，AI Studio 出菜，你來驗菜</h2>
   <div class="flow">
-    <span><b>Stitch</b><br><small>AI 出第一版食譜</small></span><i>→</i>
-    <span><b>Figma</b><br><small>試菜：改味道、問意見</small></span><i>→</i>
-    <span><b>VS Code</b><br><small>正式下鍋：index.html</small></span><i>→</i>
-    <span><b>GitHub</b><br><small>上桌（W14）</small></span>
+    <span><b>Figma 試菜</b><br><small>試出想要的樣子</small></span><i>→</i>
+    <span><b>點餐單</b><br><small>寫下手機、電腦各怎麼排</small></span><i>→</i>
+    <span><b>AI Studio 出菜</b><br><small>照單改 index.html</small></span><i>→</i>
+    <span><b>你來驗菜</b><br><small>不對就退回重做</small></span><i>→</i>
+    <span><b>上桌</b><br><small>W14 上線</small></span>
   </div>
   <div class="grid2">
-    <div class="flat"><h3 class="sec"><span>為什麼要試菜？</span></h3><p class="mini">在 Figma 用滑鼠拖一拖就能看結果，改壞按 <span class="kbd">Ctrl</span>+<span class="kbd">Z</span>。先確定要改什麼，再動程式碼，比較不會白做工。</p></div>
-    <div class="flat"><h3 class="sec"><span>試菜不會自動上桌</span></h3><p class="mini">在 Figma 改的東西，<b>不會自動跑進 index.html</b>。所以最後要挑 1–2 處，請 Gemini 幫你改回去（13.12）。</p></div>
+    <div class="flat"><h3 class="sec"><span>Figma 不會變成網頁</span></h3><p class="mini">Figma 存不出可以上線的網頁檔。它的工作是讓你用滑鼠快速試，<b>想清楚要什麼</b>。</p></div>
+    <div class="flat"><h3 class="sec"><span>為什麼不直接叫 AI 做？</span></h3><p class="mini">只說「幫我弄好看一點」，AI 就自己決定。<b>點餐單越清楚，端上來的菜越像你要的。</b></p></div>
   </div>
 </section>
 
-<section class="slide" data-toc="13.4 先認識 Figma 的畫面" data-n="13.4">
-  <div class="eyebrow"><span class="num">13.4</span><span class="kicker">UI Tour</span></div>
+<section class="slide" data-toc="13.4 你從哪裡開始？" data-n="13.4">
+  <div class="eyebrow"><span class="num">13.4</span><span class="kicker">Start Here</span></div>
+  <h2 class="title">你從哪裡開始？W11、W12 沒做也可以</h2>
+  <div class="scroll"><table><thead><tr><th>你現在有什麼</th><th>這週用哪個檔案</th></tr></thead><tbody>
+<tr><td><b>A</b>　W11、W12 都做了</td><td>自己 <code>my-site</code> 裡的 <code>index.html</code></td></tr>
+<tr><td><b>B</b>　只有 W10 的 Stitch 檔案</td><td>解壓縮 <code>stitch_.zip</code>，把 <code>code.html</code> 改名成 <code>index.html</code>，放進新資料夾 <code>my-site</code></td></tr>
+<tr><td><b>C</b>　什麼都沒有</td><td>下載下面的上車檔，放進新資料夾 <code>my-site</code></td></tr>
+</tbody></table></div>
+  <div class="card brandcard"><div class="tag brand">W13 上車檔 · 十二席拉麵</div>
+    <p class="mini" style="margin-top:6px">已經換好芫荽字體（W11）、加好三個 JavaScript 互動（W12）。按 <span class="kbd">Ctrl</span>+<span class="kbd">F</span> 搜尋 <code>W11</code>、<code>W12</code>，就能看到改了哪裡。</p>
+    <p style="margin-top:10px"><a class="tbtn" style="text-decoration:none" href="w13start/index.html" download="index.html">⬇ 下載 index.html</a>　<a href="w13start/index.html" target="_blank" rel="noopener">先看成品</a></p></div>
+  <div class="good"><b>用上車檔不扣分。</b>期末前把店名、文字、圖片換成自己的品牌就好。走 C 的同學，Figma 練習請先到 Stitch 生成一個自己的畫面（W10）。</div>
+</section>
+
+<section class="slide" data-toc="13.5 先認識 Figma 的畫面" data-n="13.5">
+  <div class="eyebrow"><span class="num">13.5</span><span class="kicker">UI Tour</span></div>
   <h2 class="title">先認識 Figma 的畫面</h2>
   <div class="split">
     <svg viewBox="0 0 460 280" role="img" aria-label="Figma 畫面示意圖：左邊圖層、中間畫布、右邊設定" style="width:100%;height:auto;font-family:inherit">
@@ -428,8 +442,8 @@ pre.code.wrap{white-space:pre-wrap;word-break:break-all}
   <p class="mini" style="color:var(--ink-3)">左圖為示意圖，實際畫面以你看到的 Figma 為準。</p>
 </section>
 
-<section class="slide" data-toc="13.5 示範①：Stitch 轉進 Figma" data-n="13.5">
-  <div class="eyebrow"><span class="num">13.5</span><span class="kicker">A · Demo 1</span></div>
+<section class="slide" data-toc="13.6 示範①：Stitch 轉進 Figma" data-n="13.6">
+  <div class="eyebrow"><span class="num">13.6</span><span class="kicker">A · Demo 1</span></div>
   <h2 class="title">示範①　把 Stitch 版型轉進 Figma</h2>
   <div class="stepgrid">
     <div class="stepbox"><div class="sn">01</div><h4>開新檔</h4><p><code>figma.com</code> 用 Google 帳號登入，新增一個 Design 檔</p></div>
@@ -449,8 +463,8 @@ pre.code.wrap{white-space:pre-wrap;word-break:break-all}
   </div>
 </section>
 
-<section class="slide" data-toc="13.6 示範①：改四個地方" data-n="13.6">
-  <div class="eyebrow"><span class="num">13.6</span><span class="kicker">A · Demo 1</span></div>
+<section class="slide" data-toc="13.7 示範①：改四個地方" data-n="13.7">
+  <div class="eyebrow"><span class="num">13.7</span><span class="kicker">A · Demo 1</span></div>
   <h2 class="title">示範①　文字、顏色、圖片、間距</h2>
   <div class="scroll">
     <table>
@@ -466,119 +480,135 @@ pre.code.wrap{white-space:pre-wrap;word-break:break-all}
   <div class="good"><b>點不到想要的東西？</b>Stitch 轉過來的圖層是一層包一層。按住 <span class="kbd">Ctrl</span> 再點，就能直接選到最裡面那一個。</div>
 </section>
 
-<section class="slide" data-toc="13.7 跟做①：轉入並改三處" data-n="13.7">
-  <div class="eyebrow"><span class="num">13.7</span><span class="kicker">B · Follow Along 1</span></div>
-  <h2 class="title">跟做①　轉入你的版型，至少改三處</h2>
-  <ul class="chk card mini">
-    <li>把自己的 Stitch 首頁貼進 Figma（有第二頁也一起貼）</li>
-    <li>雙擊畫框名稱，改成看得懂的名字，例：<code>首頁-桌機</code></li>
-    <li><b>至少改三處</b>（文字、顏色、圖片、間距任選）</li>
-    <li>每改一處，記一句「改了什麼、為什麼」</li>
-  </ul>
-  <div class="note"><b>不知道改哪裡？</b>打開 W1 的企劃書，對照品牌色、標語、客群。<b>跟企劃不一樣的地方，就是該改的地方。</b>這份紀錄期末「改動說明」用得到。</div>
-</section>
-
-<section class="slide" data-toc="13.8 示範②：三種連結" data-n="13.8">
-  <div class="eyebrow"><span class="num">13.8</span><span class="kicker">A · Demo 2</span></div>
-  <h2 class="title">示範②　串連結：三種「點下去」</h2>
-  <p class="lead">右側切到 <b>Prototype</b>，選一個按鈕，從它邊緣的圓點<b>拉一條線</b>到目的地。</p>
-  <svg viewBox="0 0 720 170" role="img" aria-label="三種連結示意：換頁、頁內捲動、外部網址" style="width:100%;height:auto;font-family:inherit">
-    <g fill="var(--surface)" stroke="var(--line)"><rect x="10" y="10" width="80" height="120" rx="6"/><rect x="150" y="10" width="80" height="120" rx="6"/><rect x="310" y="10" width="90" height="120" rx="6"/><rect x="500" y="10" width="80" height="120" rx="6"/><rect x="630" y="45" width="80" height="50" rx="6"/></g>
-    <g fill="var(--brand)"><rect x="25" y="60" width="50" height="18" rx="4"/><rect x="322" y="20" width="40" height="14" rx="4"/><rect x="515" y="60" width="50" height="18" rx="4"/></g>
-    <rect x="322" y="98" width="66" height="22" fill="var(--line)"/>
-    <g fill="none" stroke="var(--ai)" stroke-width="2.5"><path d="M75 69H143"/><path d="M362 27C425 27 425 109 396 109"/><path d="M565 69H623"/></g>
-    <g fill="var(--ai)"><path d="M150 69l-10-5v10z"/><path d="M388 109l10-5v10z"/><path d="M630 69l-10-5v10z"/></g>
-    <g fill="var(--ink-2)" font-size="12" text-anchor="middle"><text x="190" y="74">菜單頁</text><text x="355" y="113">菜單區</text><text x="670" y="74">Google 地圖</text></g>
-    <g fill="var(--ink)" font-size="14" font-weight="700" text-anchor="middle"><text x="120" y="158">① 換頁</text><text x="355" y="158">② 頁內捲動</text><text x="605" y="158">③ 外部網址</text></g>
-  </svg>
-  <div class="scroll">
-    <table>
-      <thead><tr><th>連結</th><th>Figma 選項</th><th>怎麼做</th></tr></thead>
-      <tbody>
-        <tr><td>① 換頁</td><td class="mono">Navigate to</td><td>線拉到<b>另一個畫框</b></td></tr>
-        <tr><td>② 頁內捲動</td><td class="mono">Scroll to</td><td>線拉到<b>同一個畫框裡</b>的區塊</td></tr>
-        <tr><td>③ 外部網址</td><td class="mono">Open link</td><td>按 Prototype 的「＋」，動作改選 Open link，貼上網址</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="slide" data-toc="13.9 示範②：做一個手機版" data-n="13.9">
-  <div class="eyebrow"><span class="num">13.9</span><span class="kicker">A · Demo 2</span></div>
-  <h2 class="title">示範②　同一碗湯，倒進小一點的碗</h2>
-  <p class="lead"><b>自適應</b>：內容不變，螢幕變窄，排版跟著變。換排版的那個寬度，叫做<b>斷點</b>。</p>
+<section class="slide" data-toc="13.8 示範①：做另一種螢幕" data-n="13.8">
+  <div class="eyebrow"><span class="num">13.8</span><span class="kicker">A · Demo 1</span></div>
+  <h2 class="title">示範①　換一個大小不同的碗</h2>
+  <p class="lead">你的版型是<b>手機版</b>，就做電腦版（寬 1280）；是<b>電腦版</b>，就做手機版（寬 390）。</p>
   <div class="stepgrid">
-    <div class="stepbox"><div class="sn">01</div><h4>複製畫框</h4><p>選首頁畫框，按 <span class="kbd">Ctrl</span>+<span class="kbd">D</span>，改名 <code>首頁-手機</code></p></div>
-    <div class="stepbox"><div class="sn">02</div><h4>變窄</h4><p>右側寬度 <b>W</b> 改成 <code>390</code></p></div>
-    <div class="stepbox"><div class="sn">03</div><h4>橫排改直排</h4><p>選卡片的外層 → Auto layout → 方向改<b>垂直（↓）</b></p></div>
+    <div class="stepbox"><div class="sn">01</div><h4>複製畫框</h4><p>選首頁畫框，按 <span class="kbd">Ctrl</span>+<span class="kbd">D</span>，改名 <code>首頁-電腦</code> 或 <code>首頁-手機</code></p></div>
+    <div class="stepbox"><div class="sn">02</div><h4>改寬度</h4><p>右側 <b>W</b> 改成 <code>1280</code> 或 <code>390</code></p></div>
+    <div class="stepbox"><div class="sn">03</div><h4>換方向</h4><p>選卡片的外層 → Auto layout：電腦改<b>水平（→）</b>，手機改<b>垂直（↓）</b></p></div>
     <div class="stepbox"><div class="sn">04</div><h4>修突出的</h4><p>超出畫框的物件縮小，或寬度改 <b>Fill container</b></p></div>
   </div>
-  <div class="good"><b>改得很亂？換個做法：</b>回 Stitch 請它「產生這一頁的手機版」，再 Copy to Figma 貼過來，然後跟桌機版並排比較。</div>
+  <div class="good"><b>改得很亂？</b>不用追求完美，看得出「卡片要排成幾欄」就夠了。也可以回 Stitch 請它產生另一種尺寸，再貼過來比較。</div>
 </section>
 
-<section class="slide" data-toc="13.10 六種常見的視覺痛點" data-n="13.10">
-  <div class="eyebrow"><span class="num">13.10</span><span class="kicker">Pain Points</span></div>
+<section class="slide" data-toc="13.9 六種常見的視覺痛點" data-n="13.9">
+  <div class="eyebrow"><span class="num">13.9</span><span class="kicker">Pain Points</span></div>
   <h2 class="title">六種常見的視覺痛點</h2>
-  <p class="lead">桌機版、手機版並排，照這張表找一找。討論④就寫你找到的那一個。</p>
-  <div class="scroll">
-    <table>
-      <thead><tr><th>痛點</th><th>手機上的樣子</th><th>在 Figma 怎麼調</th></tr></thead>
-      <tbody>
-        <tr><td>① 欄位擠</td><td>三張卡片硬塞一排</td><td>Auto layout 改垂直</td></tr>
-        <tr><td>② 字太小</td><td>要放大才看得到</td><td>內文至少 16</td></tr>
-        <tr><td>③ 按鈕太小</td><td>拇指按不準</td><td>高度至少 44</td></tr>
-        <tr><td>④ 圖被切</td><td>拉麵只剩半碗</td><td>調整圖片高度或裁切位置</td></tr>
-        <tr><td>⑤ 超出畫面</td><td>網頁可以左右滑</td><td>寬度改 Fill container</td></tr>
-        <tr><td>⑥ 選單塞不下</td><td>導覽列擠成一團或消失</td><td>改成一個「☰」圖示</td></tr>
-      </tbody>
-    </table>
+  <p class="lead">兩種版面並排，照這張表找一找。右欄就是點餐單的寫法。</p>
+  <div class="scroll"><table><thead><tr><th>痛點</th><th>畫面上的樣子</th><th>點餐單怎麼寫</th></tr></thead><tbody>
+<tr><td>① 太擠或太空</td><td>手機擠三欄，或電腦只有一欄</td><td>「卡片：手機一欄、電腦三欄」</td></tr>
+<tr><td>② 拉太寬</td><td>電腦上文字一行好長</td><td>「內容最寬 1200px，置中」</td></tr>
+<tr><td>③ 字太小</td><td>手機要放大才看得到</td><td>「手機內文至少 16px」</td></tr>
+<tr><td>④ 按鈕太小</td><td>拇指按不準</td><td>「按鈕高度至少 44px」</td></tr>
+<tr><td>⑤ 圖被切</td><td>拉麵只剩半碗</td><td>「圖片比例 4:3，不要壓扁」</td></tr>
+<tr><td>⑥ 選單不對</td><td>電腦上還是手機的底部選單</td><td>「選單：手機在底部、電腦在頂端」</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="slide" data-toc="13.10 跟做①：寫出你的點餐單" data-n="13.10">
+  <div class="eyebrow"><span class="num">13.10</span><span class="kicker">B · Follow Along 1</span></div>
+  <h2 class="title">跟做①　寫出你的點餐單</h2>
+  <ul class="chk card mini">
+    <li>把自己的 Stitch 版型貼進 Figma，<b>改一到三處</b>（文字、顏色、圖片、間距）</li>
+    <li>做出<b>另一種螢幕</b>的畫框</li>
+    <li>分別選兩個畫框 → 右下 <b>Export</b> → PNG（討論④要貼）</li>
+    <li>填好下面的點餐單，<b>至少兩列</b></li>
+  </ul>
+  <div class="scroll"><table><thead><tr><th>區塊</th><th>手機</th><th>電腦</th></tr></thead><tbody>
+<tr><td>（範例）菜單卡片</td><td>一欄</td><td>三欄</td></tr>
+<tr><td>（範例）選單</td><td>固定在底部</td><td>移到頂端</td></tr>
+<tr><td>＿＿＿＿</td><td>＿＿＿＿</td><td>＿＿＿＿</td></tr>
+<tr><td>＿＿＿＿</td><td>＿＿＿＿</td><td>＿＿＿＿</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="slide" data-toc="13.11 示範②：請 AI Studio 出菜" data-n="13.11">
+  <div class="eyebrow"><span class="num">13.11</span><span class="kicker">A · Demo 2</span></div>
+  <h2 class="title">示範②　請 AI Studio 改好 index.html</h2>
+  <div class="stepgrid">
+    <div class="stepbox"><div class="sn">01</div><h4>備份</h4><p>複製一份 <code>index.html</code>，改名 <code>index_backup.html</code>，放到 <code>my-site</code> <b>外面</b></p></div>
+    <div class="stepbox"><div class="sn">02</div><h4>開 AI Studio</h4><p>到 <code>aistudio.google.com/apps</code>，用個人 Google 帳號登入</p></div>
+    <div class="stepbox"><div class="sn">03</div><h4>上傳＋貼提示詞</h4><p>附上 <code>index.html</code>，貼上 13.12 的提示詞，送出</p></div>
+    <div class="stepbox"><div class="sn">04</div><h4>等它做完</h4><p>約 2–5 分鐘，<b>不要關掉視窗</b></p></div>
+  </div>
+  <div class="note"><b>上傳前先檢查：</b>在 VS Code 對 <code>index.html</code> 按 <span class="kbd">Ctrl</span>+<span class="kbd">F</span> 搜尋 <code>base64</code>。<b>有找到</b>，代表有圖片被塞進程式碼，檔案會太大送不出去，處理方法看 13.14。</div>
+  <div class="ai-callout"><b>要上傳自己的 index.html</b>，不要從 Stitch 按 Export › AI Studio。那樣會重做一個，W11、W12 改的都會不見。</div>
+</section>
+
+<section class="slide" data-toc="13.12 提示詞：把話說清楚" data-n="13.12">
+  <div class="eyebrow"><span class="num">13.12</span><span class="kicker">Prompt</span></div>
+  <h2 class="title">提示詞：規定＋點餐單</h2>
+<pre class="code wrap">請幫我的 index.html 加上 RWD，讓手機和電腦都好看。
+
+【規定】
+1. 只要純 HTML，不要 React、TypeScript、Vite，
+   不需要 npm 或組裝，雙擊就能開啟。
+2. 保留 Tailwind 的 CDN、所有字型和原本的 JavaScript。
+3. 文字、配色、圖片網址都不要更動，不要新增功能。
+
+【點餐單】
+・菜單卡片：手機一欄、電腦三欄
+・選單：手機固定在底部、電腦移到頂端
+・內容最寬 1200px，置中</pre>
+  <div class="grid2">
+    <div class="flat"><h3 class="sec"><span>只改【點餐單】</span></h3><p class="mini">換成你在 13.10 寫的內容。【規定】三條<b>照抄</b>，少一條都可能出問題。</p></div>
+    <div class="flat"><h3 class="sec"><span>有兩頁的同學</span></h3><p class="mini">兩個檔案一起上傳，最後加一句：「<code>menu.html</code> 也一起改，兩頁要能互相連結。」</p></div>
   </div>
 </section>
 
-<section class="slide" data-toc="13.11 跟做②：串連結、做手機版、分享" data-n="13.11">
-  <div class="eyebrow"><span class="num">13.11</span><span class="kicker">B · Follow Along 2</span></div>
-  <h2 class="title">跟做②　讓你的原型動起來</h2>
+<section class="slide" data-toc="13.13 下載：只拿 index.html" data-n="13.13">
+  <div class="eyebrow"><span class="num">13.13</span><span class="kicker">Download</span></div>
+  <h2 class="title">下載後，只拿你要的檔案</h2>
   <div class="split">
-    <ul class="chk card mini">
-      <li>串<b>至少三個連結</b>，其中一個是外部網址（地圖、IG 都可以）</li>
-      <li>做一個<b>手機版畫框</b>（寬 390）</li>
-      <li>按右上角 <b>▶</b> 預覽，每個連結都點一次</li>
-      <li>取得分享連結（右邊步驟）</li>
-    </ul>
-    <ol class="mini card" style="padding-left:2.2em">
-      <li>在 ▶ 預覽畫面，按右上 <b>Share prototype</b></li>
-      <li>權限改成 <b>Anyone</b>（知道連結的人）、<b>can view</b></li>
-      <li>按 <b>Copy link</b></li>
-      <li>用<b>無痕視窗</b>打開測試，看得到才算成功</li>
-    </ol>
+    <figure class="fig"><img src="w13img/aistudio-files.webp" alt="AI Studio 的檔案清單，裡面有 index.html、menu.html 和許多不需要的檔案" loading="lazy"><figcaption>AI Studio 的檔案清單。只需要 index.html（和 menu.html）。</figcaption></figure>
+    <div class="flat">
+      <ol class="mini" style="padding-left:1.4em">
+        <li>在 AI Studio 下載專案的 <b>zip</b> 檔</li>
+        <li>按右鍵 → <b>全部解壓縮</b></li>
+        <li>只複製 <code>index.html</code>（有第二頁再拿 <code>menu.html</code>）</li>
+        <li>貼進 <code>my-site</code>，選<b>取代</b>舊檔</li>
+        <li>其他檔案<b>全部不要</b></li>
+      </ol>
+      <p class="mini">其他檔案是 AI Studio 的施工設備，你的網頁用不到。</p>
+    </div>
   </div>
-  <div class="note"><b>只有一頁怎麼辦？</b>導覽列用「頁內捲動」串到各區塊就好，期末本來就只要求一頁。</div>
+  <div class="note"><b>不要按 AI Studio 的「推送到 GitHub」：</b>它會把施工設備一起送上去，下週上線可能失敗。我們 W14 自己上傳。</div>
 </section>
 
-<section class="slide" data-toc="13.12 上桌：改回 index.html" data-n="13.12">
-  <div class="eyebrow"><span class="num">13.12</span><span class="kicker">Back to Code</span></div>
-  <h2 class="title">上桌：挑 1–2 處改回 index.html</h2>
-  <div class="scroll">
-    <table>
-      <thead><tr><th>Figma 裡的</th><th>index.html 裡的</th></tr></thead>
-      <tbody>
-        <tr><td>Navigate to（換頁）</td><td class="mono">&lt;a href="menu.html"&gt;（資料夾裡要真的有這個檔案）</td></tr>
-        <tr><td>Scroll to（頁內捲動）</td><td class="mono">&lt;a href="#menu"&gt; ＋ 目的地 id="menu"</td></tr>
-        <tr><td>Open link（外部網址）</td><td class="mono">&lt;a href="https://…" target="_blank"&gt;</td></tr>
-      </tbody>
-    </table>
+<section class="slide" data-toc="13.14 驗菜：五項檢查與退貨" data-n="13.14">
+  <div class="eyebrow"><span class="num">13.14</span><span class="kicker">Check</span></div>
+  <h2 class="title">驗菜：五項檢查，不對就退貨</h2>
+  <div class="scroll"><table><thead><tr><th>檢查</th><th>不對的話</th></tr></thead><tbody>
+<tr><td>① <b>雙擊</b> <code>index.html</code> 打得開</td><td>一片空白＝它做成 React 了。回覆：「請改成純 HTML，不要 React，雙擊就能開啟」</td></tr>
+<tr><td>② 把瀏覽器<b>拉窄、拉寬</b>，排版會跟著變</td><td>回覆：「菜單卡片在電腦上還是一欄，請改成三欄」（說清楚哪一區）</td></tr>
+<tr><td>③ <b>字型</b>還在（走 A、C 的同學）</td><td>搜尋 <code>Iansui</code>，沒有就回覆：「請保留原本的 Iansui 字型設定」</td></tr>
+<tr><td>④ <b>按鈕</b>還能按：選單、地圖</td><td>回覆：「請保留原本的 JavaScript」</td></tr>
+<tr><td>⑤ <b>文字</b>沒有被改、沒有多出功能</td><td>回覆：「請還原文字，移除新增的○○功能」</td></tr>
+</tbody></table></div>
+  <div class="grid2">
+    <details class="check"><summary>出現 exceeded the maximum number of tokens？</summary><p>檔案太大，不是額度用完。在 <code>index.html</code> 搜尋 <code>base64</code>，找到那張圖的 <code>src="data:image…"</code>，把<b>引號裡整串</b>換成 <code>images/logo.png</code>，圖片另外存進 <code>images</code>，再重新上傳。不會刪就舉手，面授時處理。</p></details>
+    <details class="check"><summary>AI Studio 額度用完或打不開？</summary><p>改用 Gemini：上傳同一個 <code>index.html</code>、貼同一段提示詞，請它給你完整的 HTML，再貼回 VS Code 存檔。</p></details>
   </div>
-<pre class="code wrap">【複製給 Gemini】
-我要修改 index.html 的一小段，請用 HTML 和 Tailwind，不要用 React。
-我想改成：「看菜單」按鈕點下去，捲動到同一頁的菜單區。
-請直接修改原本的程式碼，不要動其他地方，並用白話說明改了哪裡。
-
-（貼上按鈕那一段、菜單區開頭那一行）</pre>
-  <div class="good"><b>改之前先備份：</b>複製一份 <code>index.html</code>，改名 <code>index_backup.html</code>，放在 <code>my-site</code> 資料夾<b>外面</b>。改完用 Live Server 檢查，並截「改前、改後」各一張。</div>
 </section>
 
-<section class="slide" data-toc="13.13 圖片搬家：為什麼" data-n="13.13">
-  <div class="eyebrow"><span class="num">13.13</span><span class="kicker">Images · Why</span></div>
+<section class="slide" data-toc="13.15 跟做②：出菜與驗菜" data-n="13.15">
+  <div class="eyebrow"><span class="num">13.15</span><span class="kicker">B · Follow Along 2</span></div>
+  <h2 class="title">跟做②　換你出菜</h2>
+  <ul class="chk card mini">
+    <li>備份 <code>index.html</code></li>
+    <li>上傳到 AI Studio，貼上提示詞＋<b>自己的點餐單</b></li>
+    <li>下載 zip，只拿 <code>index.html</code> 放回 <code>my-site</code></li>
+    <li>照 13.14 檢查五項，<b>至少退貨一次</b>或寫下「五項都通過」</li>
+    <li>截圖：<b>修改前、修改後</b>的電腦版畫面各一張</li>
+  </ul>
+  <div class="good"><b>退貨紀錄留著：</b>你怎麼發現問題、怎麼跟 AI 說、它怎麼改，就是期末「除錯歷程」和「改動說明」的素材。</div>
+  <details class="check"><summary>想知道 AI 改了什麼？（選讀）</summary><p>搜尋 <code>md:</code>。例如 <code>grid-cols-1 md:grid-cols-3</code>，意思是手機一欄，寬度 768px 以上變三欄。<code>md:</code> 就是斷點在程式碼裡的樣子。</p></details>
+</section>
+
+<section class="slide" data-toc="13.16 圖片搬家：為什麼" data-n="13.16">
+  <div class="eyebrow"><span class="num">13.16</span><span class="kicker">Images · Why</span></div>
   <h2 class="title">你的圖片，其實借放在別人家</h2>
   <p class="lead">Stitch 的圖不在你的資料夾裡，而是放在 Google 的伺服器。<b>哪天連結失效，你的網站就會破圖。</b>下週上線前，要把圖搬回自己家。</p>
   <div class="compare">
@@ -593,8 +623,8 @@ pre.code.wrap{white-space:pre-wrap;word-break:break-all}
   </ul>
 </section>
 
-<section class="slide" data-toc="13.14 圖片搬家：四步驟" data-n="13.14">
-  <div class="eyebrow"><span class="num">13.14</span><span class="kicker">Images · How</span></div>
+<section class="slide" data-toc="13.17 圖片搬家：四步驟" data-n="13.17">
+  <div class="eyebrow"><span class="num">13.17</span><span class="kicker">Images · How</span></div>
   <h2 class="title">圖片搬家四步驟</h2>
   <div class="stepgrid">
     <div class="stepbox"><div class="sn">01</div><h4>找</h4><p>VS Code 開 <code>index.html</code>，按 <span class="kbd">Ctrl</span>+<span class="kbd">F</span> 搜尋 <code>googleusercontent</code></p></div>
@@ -610,42 +640,42 @@ pre.code.wrap{white-space:pre-wrap;word-break:break-all}
   </div>
 </section>
 
-<section class="slide" data-toc="13.15 本週任務與討論④" data-n="13.15">
-  <div class="eyebrow"><span class="num">13.15</span><span class="kicker">This Week's Task</span></div>
+<section class="slide" data-toc="13.18 本週任務與討論④" data-n="13.18">
+  <div class="eyebrow"><span class="num">13.18</span><span class="kicker">This Week's Task</span></div>
   <h2 class="title">本週任務與討論④</h2>
   <div class="ai-callout"><b>影片檢核點：</b>可以無限次重答，答對就通過，不扣分。</div>
   <div class="card brandcard"><div class="tag brand">討論④ · 自適應網頁的視覺痛點</div>
     <ol style="margin-top:8px">
-      <li><b>貼作品</b>：Figma 原型連結＋桌機版、手機版截圖</li>
-      <li><b>提出具體問題</b>：一個視覺痛點、你怎麼調、還卡在哪裡</li>
-      <li><b>回應兩位同學</b>：點開他的原型，給一個可以執行的建議</li>
-    </ol></div>
+      <li><b>貼作品</b>：Figma 的手機版、電腦版截圖＋你的點餐單</li>
+      <li><b>提出具體問題</b>：一個視覺痛點、AI 改得如何、還卡在哪裡</li>
+      <li><b>回應兩位同學</b>：給一個可以執行的建議</li>
+    </ol>
+    <p class="mini" style="margin-top:6px">附上 AI Studio 的對話截圖。</p></div>
   <div class="compare">
-    <div class="card bad"><div class="tag brand">✗ 這樣不夠</div><p>我的手機版有點亂，不知道怎麼改。</p></div>
-    <div class="card ok"><div class="tag" style="color:var(--ok)">○ 這樣就對了</div><p>手機版三張菜單卡片擠成一排。我把 Auto layout 改成垂直，卡片正常了，<b>但頁面變得很長</b>，要滑很久才看到地圖。大家會把地圖往上移，還是加一顆按鈕？</p></div>
+    <div class="card bad"><div class="tag brand">✗ 這樣不夠</div><p>我的電腦版有點怪，不知道怎麼改。</p></div>
+    <div class="card ok"><div class="tag" style="color:var(--ok)">○ 這樣就對了</div><p>電腦版的菜單卡片拉太寬，照片被切掉。我點餐單寫「電腦三欄」，AI 改好了，<b>但底部選單還在</b>。退貨一次後它搬到頂端，卻蓋住標題。大家的選單怎麼處理？</p></div>
   </div>
-  <div class="flat"><h3 class="sec"><span>自己留著（W15、期末會用）</span></h3><p class="mini">改回 <code>index.html</code> 的「改前、改後」截圖＋Gemini 對話連結。</p></div>
 </section>
 
-<section class="slide" data-toc="13.16 課後補充：程式碼怎麼換排版" data-n="13.16">
-  <div class="eyebrow"><span class="num">13.16</span><span class="kicker">Optional</span></div>
-  <h2 class="title">課後補充　程式碼怎麼換排版（選讀）</h2>
-  <div class="split">
-    <div class="card mini"><h3 class="sec"><span>看懂 md:</span></h3>
-<pre class="code wrap">grid-cols-1 md:grid-cols-3</pre>
-      <p>沒有前綴＝手機一欄；<code>md:</code>＝寬度 768px 以上變三欄。<code>md:</code> 就是「斷點」在程式碼裡的樣子。</p></div>
-    <div class="card mini"><h3 class="sec"><span>用電腦看手機版</span></h3>
-      <ol style="padding-left:1.4em"><li>Live Server 打開網頁，按 <span class="kbd">F12</span></li><li>按 <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">M</span> 切到裝置模式</li><li>上方選一支手機</li></ol></div>
-  </div>
-  <details class="check"><summary>為什麼 Stitch 的導覽列在手機上會消失？</summary><p>因為 class 寫著 <code>hidden md:flex</code>：平常隱藏，768px 以上才顯示。可以請 Gemini 加手機選單（W12 的 12.13）。</p></details>
+<section class="slide" data-toc="13.19 選修：Figma 串連結" data-n="13.19">
+  <div class="eyebrow"><span class="num">13.19</span><span class="kicker">Optional</span></div>
+  <h2 class="title">選修　讓 Figma 畫面點得動</h2>
+  <p class="lead">想給別人試按看看，可以在 Figma 串連結。<b>不計分</b>。右側切到 <b>Prototype</b>，從按鈕邊緣的圓點拉一條線到目的地。</p>
+  <div class="scroll"><table><thead><tr><th>想做什麼</th><th>Figma 選項</th><th>怎麼做</th></tr></thead><tbody>
+<tr><td>換頁</td><td>Navigate to</td><td>線拉到另一個畫框</td></tr>
+<tr><td>頁內捲動</td><td>Scroll to</td><td>線拉到同一個畫框裡的區塊</td></tr>
+<tr><td>外部網址</td><td>Open link</td><td>按 Prototype 的「＋」，動作改選 Open link，貼上網址</td></tr>
+</tbody></table></div>
+  <div class="note"><b>分享時走這條：</b>右上角 <b>▶</b> 預覽 → <b>Share prototype</b> → Copy link。<b>不要按 Publish to Community</b>，那會把整份設計檔公開給所有人複製。</div>
 </section>
 
-<section class="slide" data-toc="13.17 下週銜接" data-n="13.17">
-  <div class="eyebrow"><span class="num">13.17</span><span class="kicker">Next Up</span></div>
+<section class="slide" data-toc="13.20 下週銜接" data-n="13.20">
+  <div class="eyebrow"><span class="num">13.20</span><span class="kicker">Next Up</span></div>
   <h2 class="title">下週銜接</h2>
   <div class="ai-callout"><b>第十四單元：</b>★讓你的網頁上線。兩條正式路線：<b>GitHub Pages</b> 或 <b>GitHub＋Netlify</b>，都從同一個 GitHub repo 出發。評量④，並提供起始檔上車點③。</div>
   <ul class="chk card mini">
-    <li>圖片都搬進 <code>images</code> 資料夾（13.14）</li>
+    <li><code>my-site</code> 裡有改好的 <code>index.html</code></li>
+    <li>圖片都搬進 <code>images</code> 資料夾（13.17）</li>
     <li>到 <code>github.com</code> 註冊帳號，記好帳號名稱</li>
   </ul>
 </section>
