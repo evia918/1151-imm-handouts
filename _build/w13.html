@@ -1,7 +1,7 @@
 <!--META {"cn":"第十三單元"}-->
 <section class="slide cover" data-toc="封面" data-n="封面">
   <div class="kicker">弘光科技大學 · 多媒體遊戲發展與應用系 · 115-1 進修部</div>
-  <h1 class="big">同一碗湯<br>倒進不同的<em>碗</em></h1>
+  <h1 class="big">先試菜<br>再<em>上桌</em></h1>
   <p class="lead">第十三單元｜Figma 與自適應版面微調。討論④：自適應網頁的視覺痛點</p>
   <dl class="meta">
     <div><dt>Course</dt><dd>互動媒體製作（選課號 01544）</dd></div>
@@ -17,7 +17,7 @@
 <section class="slide" data-toc="13.0 本單元目錄" data-n="13.0">
   <div class="eyebrow"><span class="num">13.0</span><span class="kicker">Unit Map</span></div>
   <h2 class="title">本單元目錄</h2>
-  <p class="lead">這週不寫 media query。你要學會的是：<b>看得懂斷點</b>、說得出畫面在哪裡變形、知道該請 Gemini 改哪個 class。</p>
+  <p class="lead">這週把 Stitch 的版型搬進 Figma：<b>修改畫面、串連結、做手機版</b>，再挑一兩處改回你的 <code>index.html</code>。</p>
   <div class="toc" id="toc"></div>
 </section>
 
@@ -25,165 +25,289 @@
   <div class="eyebrow"><span class="num">13.1</span><span class="kicker">Goals</span></div>
   <h2 class="title">看完這支影片，你能夠……</h2>
   <div class="grid2">
-    <div class="flat"><span class="pill video">理解</span><p>說出 <b>自適應</b> 與 <b>斷點</b> 是什麼</p></div>
-    <div class="flat"><span class="pill video">理解</span><p>讀懂 Tailwind 的 <b>sm: md: lg:</b> 前綴</p></div>
-    <div class="flat"><span class="pill f2f">應用</span><p>用瀏覽器 <b>裝置模式</b> 找出自己頁面的斷點</p></div>
-    <div class="flat"><span class="pill f2f">分析</span><p>做一張 <b>手機／桌機對照板</b>（Figma 或簡報軟體），標出視覺痛點</p></div>
+    <div class="flat"><span class="pill f2f">應用</span><p>把 Stitch 版型<b>轉進 Figma</b>，修改文字、顏色、圖片、間距</p></div>
+    <div class="flat"><span class="pill f2f">應用</span><p>在 Figma <b>串連結</b>，做出點得動的原型</p></div>
+    <div class="flat"><span class="pill exam">分析</span><p>比較桌機版與手機版，說出一個<b>視覺痛點</b></p></div>
+    <div class="flat"><span class="pill f2f">應用</span><p>把修改<b>帶回 index.html</b>，並把圖片存進自己的資料夾</p></div>
   </div>
 </section>
 
-<section class="slide" data-toc="13.2 開場：手機上的菜單擠成一團" data-n="13.2">
+<section class="slide" data-toc="13.2 開場：點下去會去哪裡？" data-n="13.2">
   <div class="eyebrow"><span class="num">13.2</span><span class="kicker">Scenario</span></div>
-  <h2 class="title">手機上的菜單，擠成一團</h2>
-  <p class="lead">你在電腦上做好的頁面，三道招牌拉麵並排，很好看。老闆用手機打開，三張卡片擠在一排，字小到要放大才看得到，「開啟地圖」按鈕小到按不準。</p>
-  <div class="grid2">
-    <div class="card"><div class="big-num">7 成</div><p class="mini" style="margin-top:8px">餐飲類網站的訪客多半用手機。在公車站、在路邊，單手滑。</p></div>
-    <div class="card"><h3 class="sec"><span>電腦上沒問題，不代表做好了</span></h3><p class="mini" style="margin-top:6px">這週要學的，是讓同一頁在不同螢幕上都「好用」。</p></div>
+  <h2 class="title">老闆問：「這個按鈕點下去，會去哪裡？」</h2>
+  <p class="lead">你把十二席拉麵的首頁截圖傳給老闆。他看了很喜歡，接著連問三句：</p>
+  <div class="grid3">
+    <div class="card"><p>「『看菜單』<b>點下去會去哪</b>？」</p></div>
+    <div class="card"><p>「標題可以<b>再大一點</b>嗎？」</p></div>
+    <div class="card"><p>「客人<b>用手機</b>看，會長怎樣？」</p></div>
   </div>
+  <div class="ai-callout"><b>截圖回答不了這三題。</b>老闆需要一份「點得動、改得快」的試用版。這就是 Figma 的工作。</div>
 </section>
 
-<section class="slide" data-toc="13.3 自適應：湯倒進不同的碗" data-n="13.3">
+<section class="slide" data-toc="13.3 Figma 是試菜間" data-n="13.3">
   <div class="eyebrow"><span class="num">13.3</span><span class="kicker">Metaphor</span></div>
-  <h2 class="title">自適應：同一碗湯，倒進不同的碗</h2>
-  <p class="lead">湯不變，碗變了，湯的形狀就跟著變。網頁的內容不變，螢幕寬度變了，排版就跟著變。</p>
-  <div class="grid2">
-    <div class="flat"><h3 class="sec"><span>自適應（RWD）</span></h3><p class="mini">同一份 HTML，在手機、平板、電腦上自動換排版。不是做三個網站。</p></div>
-    <div class="flat"><h3 class="sec"><span>斷點（breakpoint）</span></h3><p class="mini">「換碗」的那一刻。例如寬度到 768px 時，卡片從一欄變成三欄。</p></div>
+  <h2 class="title">Figma 是試菜間，index.html 才是上桌的菜</h2>
+  <div class="flow">
+    <span><b>Stitch</b><br><small>AI 出第一版食譜</small></span><i>→</i>
+    <span><b>Figma</b><br><small>試菜：改味道、問意見</small></span><i>→</i>
+    <span><b>VS Code</b><br><small>正式下鍋：index.html</small></span><i>→</i>
+    <span><b>GitHub</b><br><small>上桌（W14）</small></span>
   </div>
-  <div class="ai-callout"><b>手機優先：</b>Tailwind 的習慣是先寫手機版，再寫「螢幕夠寬時要改成什麼」。所以沒有前綴的 class＝手機版。</div>
+  <div class="grid2">
+    <div class="flat"><h3 class="sec"><span>為什麼要試菜？</span></h3><p class="mini">在 Figma 用滑鼠拖一拖就能看結果，改壞按 <span class="kbd">Ctrl</span>+<span class="kbd">Z</span>。先確定要改什麼，再動程式碼，比較不會白做工。</p></div>
+    <div class="flat"><h3 class="sec"><span>試菜不會自動上桌</span></h3><p class="mini">在 Figma 改的東西，<b>不會自動跑進 index.html</b>。所以最後要挑 1–2 處，請 Gemini 幫你改回去（13.12）。</p></div>
+  </div>
 </section>
 
-<section class="slide" data-toc="13.4 Tailwind 斷點前綴解碼" data-n="13.4">
-  <div class="eyebrow"><span class="num">13.4</span><span class="kicker">Decode</span></div>
-  <h2 class="title">Tailwind 斷點前綴解碼</h2>
+<section class="slide" data-toc="13.4 先認識 Figma 的畫面" data-n="13.4">
+  <div class="eyebrow"><span class="num">13.4</span><span class="kicker">UI Tour</span></div>
+  <h2 class="title">先認識 Figma 的畫面</h2>
   <div class="split">
+    <svg viewBox="0 0 460 280" role="img" aria-label="Figma 畫面示意圖：左邊圖層、中間畫布、右邊設定" style="width:100%;height:auto;font-family:inherit">
+      <rect x="1" y="1" width="458" height="278" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+      <path d="M100 1V279M350 1V279" stroke="var(--line)"/>
+      <g fill="var(--ink)" font-size="13" font-weight="700"><text x="14" y="26">① 圖層</text><text x="114" y="26">② 畫布</text><text x="362" y="26">③ 設定</text></g>
+      <g fill="var(--ink-2)" font-size="11.5"><text x="14" y="54">▾ 首頁</text><text x="26" y="76">導覽列</text><text x="26" y="98">大標題</text><text x="26" y="120">菜單卡片</text><text x="26" y="142">頁尾</text>
+      <text x="362" y="54">Design</text><text x="362" y="72">改外觀</text><text x="362" y="104">Prototype</text><text x="362" y="122">串連結</text><text x="362" y="154">Export</text><text x="362" y="172">匯出圖片</text></g>
+      <text x="140" y="56" fill="var(--ai)" font-size="11">首頁（畫框）</text>
+      <rect x="140" y="62" width="170" height="200" fill="none" stroke="var(--ai)" stroke-width="2"/>
+      <rect x="152" y="74" width="146" height="14" fill="var(--line)"/>
+      <rect x="152" y="98" width="146" height="70" fill="var(--line)"/>
+      <g fill="var(--line)"><rect x="152" y="180" width="42" height="56"/><rect x="204" y="180" width="42" height="56"/><rect x="256" y="180" width="42" height="56"/></g>
+    </svg>
     <div class="scroll">
       <table style="min-width:0">
-        <thead><tr><th>前綴</th><th>意思</th></tr></thead>
+        <thead><tr><th>名詞</th><th>白話</th></tr></thead>
         <tbody>
-          <tr><td class="mono">（沒有）</td><td>所有寬度，從手機開始</td></tr>
-          <tr><td class="mono">sm:</td><td>寬度 ≥ 640px 時</td></tr>
-          <tr class="hl"><td class="mono">md:</td><td>寬度 ≥ 768px 時（最常見）</td></tr>
-          <tr><td class="mono">lg:</td><td>寬度 ≥ 1024px 時</td></tr>
-          <tr><td class="mono">xl:</td><td>寬度 ≥ 1280px 時</td></tr>
+          <tr><td><b>畫框</b> Frame</td><td>一個網頁畫面，像一張餐盤</td></tr>
+          <tr><td><b>圖層</b> Layer</td><td>畫面上的每個東西：一段字、一張圖、一個按鈕</td></tr>
+          <tr><td><b>自動排版</b> Auto Layout</td><td>東西會自動排整齊，字變多，後面的會自己往下移</td></tr>
+          <tr><td><b>原型</b> Prototype</td><td>點得動的試用版</td></tr>
         </tbody>
       </table>
     </div>
-<pre class="code"><span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-val">"grid grid-cols-1 md:grid-cols-3 gap-4"</span><span class="c-tag">&gt;</span>
-  <span class="c-cm">&lt;!-- 三張拉麵卡片 --&gt;</span>
-<span class="c-tag">&lt;/div&gt;</span>
-
-<span class="c-cm">白話：
-  手機：一欄，三張卡片上下排
-  768px 以上：三欄，左右並排</span></pre>
   </div>
-  <details class="check"><summary>小測：<code>text-sm md:text-base</code> 是什麼意思？</summary><p>手機上用小字（text-sm），寬度 768px 以上換成一般大小（text-base）。</p></details>
+  <p class="mini" style="color:var(--ink-3)">左圖為示意圖，實際畫面以你看到的 Figma 為準。</p>
 </section>
 
-<section class="slide" data-toc="13.5 示範①：瀏覽器的裝置模式" data-n="13.5">
+<section class="slide" data-toc="13.5 示範①：Stitch 轉進 Figma" data-n="13.5">
   <div class="eyebrow"><span class="num">13.5</span><span class="kicker">A · Demo 1</span></div>
-  <h2 class="title">示範①　不用手機也能看手機版</h2>
+  <h2 class="title">示範①　把 Stitch 版型轉進 Figma</h2>
   <div class="stepgrid">
-    <div class="stepbox"><div class="sn">01</div><h4>F12</h4><p>打開開發者工具</p></div>
-    <div class="stepbox"><div class="sn">02</div><h4>裝置模式</h4><p>按 <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">M</span>（或左上角手機圖示）</p></div>
-    <div class="stepbox"><div class="sn">03</div><h4>選機型</h4><p>上方下拉選 iPhone 或任一手機</p></div>
-    <div class="stepbox"><div class="sn">04</div><h4>拉寬度</h4><p>改成「Responsive」，慢慢拖右邊的邊，看排版在哪一刻變</p></div>
+    <div class="stepbox"><div class="sn">01</div><h4>開新檔</h4><p><code>figma.com</code> 用 Google 帳號登入，新增一個 Design 檔</p></div>
+    <div class="stepbox"><div class="sn">02</div><h4>複製</h4><p>回 Stitch 選首頁 → <b>⋮ More</b> → <b>Copy to Figma</b>（W10 的 10.18）</p></div>
+    <div class="stepbox"><div class="sn">03</div><h4>貼上</h4><p>回 Figma，點一下空白畫布，按 <span class="kbd">Ctrl</span>+<span class="kbd">V</span></p></div>
+    <div class="stepbox"><div class="sn">04</div><h4>確認</h4><p>雙擊標題，<b>可以改字</b>就成功了</p></div>
   </div>
-  <div class="note"><b>裝置模式不是萬能：</b>它模擬寬度，但手指的大小模擬不出來。按鈕好不好按，最後還是要用真的手機試。</div>
-</section>
-
-<section class="slide" data-toc="13.6 跟做①：找出你頁面的斷點" data-n="13.6">
-  <div class="eyebrow"><span class="num">13.6</span><span class="kicker">B · Follow Along 1</span></div>
-  <h2 class="title">跟做①　找出你頁面的斷點</h2>
-  <p class="lead">打開 W11 換好字型的頁面，用裝置模式從窄拖到寬，填下面這張表。</p>
   <div class="scroll">
     <table>
-      <thead><tr><th>寬度大約在</th><th>哪個區塊變了</th><th>怎麼變</th><th>對應的 class（找得到再填）</th></tr></thead>
+      <thead><tr><th>遇到狀況</th><th>先試這個</th></tr></thead>
       <tbody>
-        <tr><td class="mono">768px</td><td>（範例）菜單卡片</td><td>一欄 → 三欄</td><td class="mono">md:grid-cols-3</td></tr>
-        <tr><td>＿＿＿</td><td>＿＿＿＿</td><td>＿＿＿＿</td><td>＿＿＿＿</td></tr>
-        <tr><td>＿＿＿</td><td>＿＿＿＿</td><td>＿＿＿＿</td><td>＿＿＿＿</td></tr>
+        <tr><td>找不到 Copy to Figma</td><td>用「上傳圖片」生成的畫面不能轉。改用文字提示詞重新生成一個</td></tr>
+        <tr><td>貼上沒反應</td><td>等 Stitch 顯示複製完成；先點一下 Figma 畫布再貼</td></tr>
+        <tr><td>字型跳警告或變樣</td><td>選取文字，字型改成 Noto Sans TC</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="good"><b>找 class 的方法：</b>在畫面上對那個區塊按右鍵 →「檢查」，開發者工具會直接跳到那一行 HTML。</div>
 </section>
 
-<section class="slide" data-toc="13.7 Figma 在這裡當對照板" data-n="13.7">
-  <div class="eyebrow"><span class="num">13.7</span><span class="kicker">Figma's Role</span></div>
-  <h2 class="title">Figma 在這裡只當「對照板」</h2>
-  <p class="lead">Figma 是設計師畫介面的工具，功能很多。這門課只用它最簡單的一招：把手機版和桌機版<b>並排貼上、直接畫記號</b>。找斷點、改程式碼的主力，仍是 13.5 的瀏覽器裝置模式。</p>
-  <div class="grid2">
-    <div class="flat"><h3 class="sec"><span>為什麼不直接看網頁？</span></h3><p class="mini">網頁一次只能看一種寬度。並排之後，哪裡跑掉、哪裡變小，一眼就看得出來，也方便貼到討論區給同學看。</p></div>
-    <div class="flat"><h3 class="sec"><span>Stitch 也能送到 Figma</span></h3><p class="mini">Stitch 的 More 選單有 <b>Copy to Figma</b>（W10 的 10.18），貼過來是可編輯的圖層。但我們要比對的是<b>匯出後、你在 VS Code 改過的網頁</b>，所以用截圖比較準。有興趣可以試，本課不要求。</p></div>
-  </div>
-</section>
-
-<section class="slide" data-toc="13.8 示範②：做一張對照板" data-n="13.8">
-  <div class="eyebrow"><span class="num">13.8</span><span class="kicker">A · Demo 2</span></div>
-  <h2 class="title">示範②　做一張手機／桌機對照板</h2>
-  <div class="stepgrid five">
-    <div class="stepbox"><div class="sn">01</div><h4>開 Figma</h4><p><code>figma.com</code> 免費註冊，新增 Design 檔</p></div>
-    <div class="stepbox"><div class="sn">02</div><h4>兩個畫框</h4><p>按 <span class="kbd">F</span>，右側選手機尺寸一個、桌機尺寸一個</p></div>
-    <div class="stepbox"><div class="sn">03</div><h4>貼截圖</h4><p>把兩張截圖拖進各自的畫框</p></div>
-    <div class="stepbox"><div class="sn">04</div><h4>畫記號</h4><p>用矩形框起問題處，按 <span class="kbd">T</span> 打字說明</p></div>
-    <div class="stepbox"><div class="sn">05</div><h4>匯出</h4><p>選畫框 → 右下 Export → PNG</p></div>
-  </div>
-  <div class="good"><b>不想用 Figma？</b>Google 簡報或 PowerPoint 開一張投影片，兩張截圖並排、畫框打字，效果一樣，討論④照樣可以交。</div>
-<div class="note"><b>截整頁的方法：</b>裝置模式下，右上角「⋮」→「擷取完整大小的螢幕截圖」，一次截下整個長頁面。</div>
-</section>
-
-<section class="slide" data-toc="13.9 六種常見的視覺痛點" data-n="13.9">
-  <div class="eyebrow"><span class="num">13.9</span><span class="kicker">Pain Points</span></div>
-  <h2 class="title">六種常見的視覺痛點</h2>
+<section class="slide" data-toc="13.6 示範①：改四個地方" data-n="13.6">
+  <div class="eyebrow"><span class="num">13.6</span><span class="kicker">A · Demo 1</span></div>
+  <h2 class="title">示範①　文字、顏色、圖片、間距</h2>
   <div class="scroll">
     <table>
-      <thead><tr><th>痛點</th><th>手機上的樣子</th><th>請 Gemini 怎麼改</th></tr></thead>
+      <thead><tr><th>要改什麼</th><th>怎麼做</th><th>十二席拉麵的例子</th></tr></thead>
       <tbody>
-        <tr><td>① 欄位擠</td><td>三欄硬塞在手機上</td><td>「手機一欄、md 以上三欄」</td></tr>
-        <tr><td>② 字太小</td><td>要用兩指放大才看得到</td><td>「手機字級至少 text-base」</td></tr>
-        <tr><td>③ 按鈕太小</td><td>拇指按不準，常按到旁邊</td><td>「按鈕高度至少 44px，手機版滿版寬」</td></tr>
-        <tr><td>④ 圖被切</td><td>拉麵照只剩半碗</td><td>「圖片在手機上完整顯示，不要裁切」</td></tr>
-        <tr><td>⑤ 橫向捲軸</td><td>畫面可以左右滑</td><td>「找出哪個元素寬度超出手機螢幕」</td></tr>
-        <tr class="hl"><td>⑥ 選單消失</td><td>手機上整排導覽列不見了</td><td>「導覽列是 hidden md:flex，請加手機版開合選單，原生 JS」（W12 的 12.13）</td></tr>
+        <tr><td><b>文字</b></td><td>雙擊文字，直接打字；右側可改字級</td><td>「歡迎光臨」改成「深夜，留一席給你」</td></tr>
+        <tr><td><b>顏色</b></td><td>選取物件 → 右側 <b>Fill</b> → 輸入色碼</td><td>按鈕換成企劃書的品牌色</td></tr>
+        <tr><td><b>圖片</b></td><td>選取圖片 → 右側 <b>Fill</b> → 點圖片縮圖 → 上傳新圖</td><td>首屏換成自己拍的照片</td></tr>
+        <tr><td><b>間距</b></td><td>選取外層群組 → 右側 <b>Auto layout</b> → 改間距數字</td><td>菜單卡片之間 16 改成 32</td></tr>
       </tbody>
     </table>
   </div>
-  <details class="check"><summary>⑥ 為什麼 Stitch 的導覽列在手機上會消失？</summary><p><code>hidden</code> 是「所有寬度都隱藏」，<code>md:flex</code> 是「768px 以上才顯示」。合起來就是：電腦上看得到，手機上整排不見，而且 Stitch 沒有幫你做手機版的替代選單。實測桌機版十二席首頁就是這樣。</p></details>
-<div class="ai-callout"><b>問 Gemini 時記得附上：</b>那一段 HTML（含 class）＋手機截圖的文字描述＋你想要的樣子。改完用裝置模式驗證。</div>
+  <div class="good"><b>點不到想要的東西？</b>Stitch 轉過來的圖層是一層包一層。按住 <span class="kbd">Ctrl</span> 再點，就能直接選到最裡面那一個。</div>
 </section>
 
-<section class="slide" data-toc="13.10 跟做②：標出你的兩個痛點" data-n="13.10">
-  <div class="eyebrow"><span class="num">13.10</span><span class="kicker">B · Follow Along 2</span></div>
-  <h2 class="title">跟做②　標出你的兩個痛點</h2>
+<section class="slide" data-toc="13.7 跟做①：轉入並改三處" data-n="13.7">
+  <div class="eyebrow"><span class="num">13.7</span><span class="kicker">B · Follow Along 1</span></div>
+  <h2 class="title">跟做①　轉入你的版型，至少改三處</h2>
   <ul class="chk card mini">
-    <li>截手機版（寬 390 左右）與桌機版（寬 1440 左右）整頁截圖</li>
-    <li>在 Figma（或簡報軟體）做對照板，用 13.9 的六種痛點，<b>至少標出兩處</b></li>
-    <li>挑一處請 Gemini 改，改完再截一次手機版</li>
-    <li>匯出對照板 PNG（討論④要貼）</li>
+    <li>把自己的 Stitch 首頁貼進 Figma（有第二頁也一起貼）</li>
+    <li>雙擊畫框名稱，改成看得懂的名字，例：<code>首頁-桌機</code></li>
+    <li><b>至少改三處</b>（文字、顏色、圖片、間距任選）</li>
+    <li>每改一處，記一句「改了什麼、為什麼」</li>
   </ul>
-  <div class="good"><b>改不好也沒關係：</b>討論④重點是「說得出哪裡變形、為什麼」。改不成功的過程，正好是 W15 除錯歷程的素材。</div>
+  <div class="note"><b>不知道改哪裡？</b>打開 W1 的企劃書，對照品牌色、標語、客群。<b>跟企劃不一樣的地方，就是該改的地方。</b>這份紀錄期末「改動說明」用得到。</div>
 </section>
 
-<section class="slide" data-toc="13.11 本週任務與討論④" data-n="13.11">
-  <div class="eyebrow"><span class="num">13.11</span><span class="kicker">This Week's Task</span></div>
+<section class="slide" data-toc="13.8 示範②：三種連結" data-n="13.8">
+  <div class="eyebrow"><span class="num">13.8</span><span class="kicker">A · Demo 2</span></div>
+  <h2 class="title">示範②　串連結：三種「點下去」</h2>
+  <p class="lead">右側切到 <b>Prototype</b>，選一個按鈕，從它邊緣的圓點<b>拉一條線</b>到目的地。</p>
+  <svg viewBox="0 0 720 170" role="img" aria-label="三種連結示意：換頁、頁內捲動、外部網址" style="width:100%;height:auto;font-family:inherit">
+    <g fill="var(--surface)" stroke="var(--line)"><rect x="10" y="10" width="80" height="120" rx="6"/><rect x="150" y="10" width="80" height="120" rx="6"/><rect x="310" y="10" width="90" height="120" rx="6"/><rect x="500" y="10" width="80" height="120" rx="6"/><rect x="630" y="45" width="80" height="50" rx="6"/></g>
+    <g fill="var(--brand)"><rect x="25" y="60" width="50" height="18" rx="4"/><rect x="322" y="20" width="40" height="14" rx="4"/><rect x="515" y="60" width="50" height="18" rx="4"/></g>
+    <rect x="322" y="98" width="66" height="22" fill="var(--line)"/>
+    <g fill="none" stroke="var(--ai)" stroke-width="2.5"><path d="M75 69H143"/><path d="M362 27C425 27 425 109 396 109"/><path d="M565 69H623"/></g>
+    <g fill="var(--ai)"><path d="M150 69l-10-5v10z"/><path d="M388 109l10-5v10z"/><path d="M630 69l-10-5v10z"/></g>
+    <g fill="var(--ink-2)" font-size="12" text-anchor="middle"><text x="190" y="74">菜單頁</text><text x="355" y="113">菜單區</text><text x="670" y="74">Google 地圖</text></g>
+    <g fill="var(--ink)" font-size="14" font-weight="700" text-anchor="middle"><text x="120" y="158">① 換頁</text><text x="355" y="158">② 頁內捲動</text><text x="605" y="158">③ 外部網址</text></g>
+  </svg>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>連結</th><th>Figma 選項</th><th>怎麼做</th></tr></thead>
+      <tbody>
+        <tr><td>① 換頁</td><td class="mono">Navigate to</td><td>線拉到<b>另一個畫框</b></td></tr>
+        <tr><td>② 頁內捲動</td><td class="mono">Scroll to</td><td>線拉到<b>同一個畫框裡</b>的區塊</td></tr>
+        <tr><td>③ 外部網址</td><td class="mono">Open link</td><td>按 Prototype 的「＋」，動作改選 Open link，貼上網址</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide" data-toc="13.9 示範②：做一個手機版" data-n="13.9">
+  <div class="eyebrow"><span class="num">13.9</span><span class="kicker">A · Demo 2</span></div>
+  <h2 class="title">示範②　同一碗湯，倒進小一點的碗</h2>
+  <p class="lead"><b>自適應</b>：內容不變，螢幕變窄，排版跟著變。換排版的那個寬度，叫做<b>斷點</b>。</p>
+  <div class="stepgrid">
+    <div class="stepbox"><div class="sn">01</div><h4>複製畫框</h4><p>選首頁畫框，按 <span class="kbd">Ctrl</span>+<span class="kbd">D</span>，改名 <code>首頁-手機</code></p></div>
+    <div class="stepbox"><div class="sn">02</div><h4>變窄</h4><p>右側寬度 <b>W</b> 改成 <code>390</code></p></div>
+    <div class="stepbox"><div class="sn">03</div><h4>橫排改直排</h4><p>選卡片的外層 → Auto layout → 方向改<b>垂直（↓）</b></p></div>
+    <div class="stepbox"><div class="sn">04</div><h4>修突出的</h4><p>超出畫框的物件縮小，或寬度改 <b>Fill container</b></p></div>
+  </div>
+  <div class="good"><b>改得很亂？換個做法：</b>回 Stitch 請它「產生這一頁的手機版」，再 Copy to Figma 貼過來，然後跟桌機版並排比較。</div>
+</section>
+
+<section class="slide" data-toc="13.10 六種常見的視覺痛點" data-n="13.10">
+  <div class="eyebrow"><span class="num">13.10</span><span class="kicker">Pain Points</span></div>
+  <h2 class="title">六種常見的視覺痛點</h2>
+  <p class="lead">桌機版、手機版並排，照這張表找一找。討論④就寫你找到的那一個。</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>痛點</th><th>手機上的樣子</th><th>在 Figma 怎麼調</th></tr></thead>
+      <tbody>
+        <tr><td>① 欄位擠</td><td>三張卡片硬塞一排</td><td>Auto layout 改垂直</td></tr>
+        <tr><td>② 字太小</td><td>要放大才看得到</td><td>內文至少 16</td></tr>
+        <tr><td>③ 按鈕太小</td><td>拇指按不準</td><td>高度至少 44</td></tr>
+        <tr><td>④ 圖被切</td><td>拉麵只剩半碗</td><td>調整圖片高度或裁切位置</td></tr>
+        <tr><td>⑤ 超出畫面</td><td>網頁可以左右滑</td><td>寬度改 Fill container</td></tr>
+        <tr><td>⑥ 選單塞不下</td><td>導覽列擠成一團或消失</td><td>改成一個「☰」圖示</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide" data-toc="13.11 跟做②：串連結、做手機版、分享" data-n="13.11">
+  <div class="eyebrow"><span class="num">13.11</span><span class="kicker">B · Follow Along 2</span></div>
+  <h2 class="title">跟做②　讓你的原型動起來</h2>
+  <div class="split">
+    <ul class="chk card mini">
+      <li>串<b>至少三個連結</b>，其中一個是外部網址（地圖、IG 都可以）</li>
+      <li>做一個<b>手機版畫框</b>（寬 390）</li>
+      <li>按右上角 <b>▶</b> 預覽，每個連結都點一次</li>
+      <li>取得分享連結（右邊步驟）</li>
+    </ul>
+    <ol class="mini card" style="padding-left:2.2em">
+      <li>在 ▶ 預覽畫面，按右上 <b>Share prototype</b></li>
+      <li>權限改成 <b>Anyone</b>（知道連結的人）、<b>can view</b></li>
+      <li>按 <b>Copy link</b></li>
+      <li>用<b>無痕視窗</b>打開測試，看得到才算成功</li>
+    </ol>
+  </div>
+  <div class="note"><b>只有一頁怎麼辦？</b>導覽列用「頁內捲動」串到各區塊就好，期末本來就只要求一頁。</div>
+</section>
+
+<section class="slide" data-toc="13.12 上桌：改回 index.html" data-n="13.12">
+  <div class="eyebrow"><span class="num">13.12</span><span class="kicker">Back to Code</span></div>
+  <h2 class="title">上桌：挑 1–2 處改回 index.html</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Figma 裡的</th><th>index.html 裡的</th></tr></thead>
+      <tbody>
+        <tr><td>Navigate to（換頁）</td><td class="mono">&lt;a href="menu.html"&gt;（資料夾裡要真的有這個檔案）</td></tr>
+        <tr><td>Scroll to（頁內捲動）</td><td class="mono">&lt;a href="#menu"&gt; ＋ 目的地 id="menu"</td></tr>
+        <tr><td>Open link（外部網址）</td><td class="mono">&lt;a href="https://…" target="_blank"&gt;</td></tr>
+      </tbody>
+    </table>
+  </div>
+<pre class="code wrap">【複製給 Gemini】
+我要修改 index.html 的一小段，請用 HTML 和 Tailwind，不要用 React。
+我想改成：「看菜單」按鈕點下去，捲動到同一頁的菜單區。
+請直接修改原本的程式碼，不要動其他地方，並用白話說明改了哪裡。
+
+（貼上按鈕那一段、菜單區開頭那一行）</pre>
+  <div class="good"><b>改之前先備份：</b>複製一份 <code>index.html</code>，改名 <code>index_backup.html</code>，放在 <code>my-site</code> 資料夾<b>外面</b>。改完用 Live Server 檢查，並截「改前、改後」各一張。</div>
+</section>
+
+<section class="slide" data-toc="13.13 圖片搬家：為什麼" data-n="13.13">
+  <div class="eyebrow"><span class="num">13.13</span><span class="kicker">Images · Why</span></div>
+  <h2 class="title">你的圖片，其實借放在別人家</h2>
+  <p class="lead">Stitch 的圖不在你的資料夾裡，而是放在 Google 的伺服器。<b>哪天連結失效，你的網站就會破圖。</b>下週上線前，要把圖搬回自己家。</p>
+  <div class="compare">
+    <div class="card bad"><div class="tag brand">✗ 借放</div><pre class="code wrap">&lt;img src="https://lh3.googleusercontent.com/aida-public/…"&gt;</pre></div>
+    <div class="card ok"><div class="tag" style="color:var(--ok)">○ 自己家</div><pre class="code wrap">&lt;img src="images/hero.jpg"&gt;</pre></div>
+  </div>
+  <h3 class="sec"><span>順便檢查：這張圖可以用嗎？</span></h3>
+  <ul class="chk card mini">
+    <li>沒有<b>知名角色、品牌商標、真人明星</b>（AI 畫的也可能侵權）</li>
+    <li>網路上抓的圖，確認有授權；自己拍的最安全</li>
+    <li>頁尾加一句「部分圖片由 AI 生成」</li>
+  </ul>
+</section>
+
+<section class="slide" data-toc="13.14 圖片搬家：四步驟" data-n="13.14">
+  <div class="eyebrow"><span class="num">13.14</span><span class="kicker">Images · How</span></div>
+  <h2 class="title">圖片搬家四步驟</h2>
+  <div class="stepgrid">
+    <div class="stepbox"><div class="sn">01</div><h4>找</h4><p>VS Code 開 <code>index.html</code>，按 <span class="kbd">Ctrl</span>+<span class="kbd">F</span> 搜尋 <code>googleusercontent</code></p></div>
+    <div class="stepbox"><div class="sn">02</div><h4>存</h4><p>按住 <span class="kbd">Ctrl</span> 點網址 → 圖片按右鍵另存到 <code>images</code>，檔名用<b>小寫英文</b></p></div>
+    <div class="stepbox"><div class="sn">03</div><h4>換</h4><p>把引號裡的長網址，換成 <code>images/檔名</code></p></div>
+    <div class="stepbox"><div class="sn">04</div><h4>驗</h4><p>再搜尋一次，<b>沒有結果</b>就完成；Live Server 看圖都在</p></div>
+  </div>
+<pre class="code wrap"><span class="c-cm">一般圖片：</span>src="https://lh3…"      →  src="images/hero.jpg"
+<span class="c-cm">背景圖片：</span>url('https://lh3…')    →  url('images/hero.jpg')</pre>
+  <div class="grid2">
+    <div class="note"><b>三個小心：</b>副檔名照存下來的寫（可能是 .jpg、.png 或 .webp）；括號和引號不要刪到；<code>fonts.googleapis.com</code> 是字型，<b>不要動</b>。</div>
+    <div class="good"><b>圖已經破了？</b>到 Figma 選那張圖 → 右下 <b>Export</b> → <b>2x、JPG</b>，就能救回來。</div>
+  </div>
+</section>
+
+<section class="slide" data-toc="13.15 本週任務與討論④" data-n="13.15">
+  <div class="eyebrow"><span class="num">13.15</span><span class="kicker">This Week's Task</span></div>
   <h2 class="title">本週任務與討論④</h2>
   <div class="ai-callout"><b>影片檢核點：</b>可以無限次重答，答對就通過，不扣分。</div>
   <div class="card brandcard"><div class="tag brand">討論④ · 自適應網頁的視覺痛點</div>
     <ol style="margin-top:8px">
-      <li><b>貼作品</b>：手機／桌機對照板（標好兩個痛點）</li>
-      <li><b>提出具體問題</b>：哪個斷點、哪個區塊、怎麼變形，你試過什麼</li>
-      <li><b>回應兩位同學</b>：給一個可以執行的建議或延伸提問</li>
+      <li><b>貼作品</b>：Figma 原型連結＋桌機版、手機版截圖</li>
+      <li><b>提出具體問題</b>：一個視覺痛點、你怎麼調、還卡在哪裡</li>
+      <li><b>回應兩位同學</b>：點開他的原型，給一個可以執行的建議</li>
     </ol></div>
   <div class="compare">
-    <div class="card bad"><div class="tag brand">✗ 這樣不夠</div><p>我的網站手機版有點跑版，不知道怎麼改。</p></div>
-    <div class="card ok"><div class="tag" style="color:var(--ok)">○ 這樣就對了</div><p>寬度小於 768px 時，菜單三張卡片沒有變一欄，class 是 <code>grid-cols-3</code>，沒有 <code>md:</code>。我請 Gemini 改成 <code>grid-cols-1 md:grid-cols-3</code> 後卡片正常了，<b>但按鈕還是太小</b>。請問按鈕要改哪個 class？</p></div>
+    <div class="card bad"><div class="tag brand">✗ 這樣不夠</div><p>我的手機版有點亂，不知道怎麼改。</p></div>
+    <div class="card ok"><div class="tag" style="color:var(--ok)">○ 這樣就對了</div><p>手機版三張菜單卡片擠成一排。我把 Auto layout 改成垂直，卡片正常了，<b>但頁面變得很長</b>，要滑很久才看到地圖。大家會把地圖往上移，還是加一顆按鈕？</p></div>
   </div>
+  <div class="flat"><h3 class="sec"><span>自己留著（W15、期末會用）</span></h3><p class="mini">改回 <code>index.html</code> 的「改前、改後」截圖＋Gemini 對話連結。</p></div>
 </section>
 
-<section class="slide" data-toc="13.12 下週銜接" data-n="13.12">
-  <div class="eyebrow"><span class="num">13.12</span><span class="kicker">Next Up</span></div>
+<section class="slide" data-toc="13.16 課後補充：程式碼怎麼換排版" data-n="13.16">
+  <div class="eyebrow"><span class="num">13.16</span><span class="kicker">Optional</span></div>
+  <h2 class="title">課後補充　程式碼怎麼換排版（選讀）</h2>
+  <div class="split">
+    <div class="card mini"><h3 class="sec"><span>看懂 md:</span></h3>
+<pre class="code wrap">grid-cols-1 md:grid-cols-3</pre>
+      <p>沒有前綴＝手機一欄；<code>md:</code>＝寬度 768px 以上變三欄。<code>md:</code> 就是「斷點」在程式碼裡的樣子。</p></div>
+    <div class="card mini"><h3 class="sec"><span>用電腦看手機版</span></h3>
+      <ol style="padding-left:1.4em"><li>Live Server 打開網頁，按 <span class="kbd">F12</span></li><li>按 <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">M</span> 切到裝置模式</li><li>上方選一支手機</li></ol></div>
+  </div>
+  <details class="check"><summary>為什麼 Stitch 的導覽列在手機上會消失？</summary><p>因為 class 寫著 <code>hidden md:flex</code>：平常隱藏，768px 以上才顯示。可以請 Gemini 加手機選單（W12 的 12.13）。</p></details>
+</section>
+
+<section class="slide" data-toc="13.17 下週銜接" data-n="13.17">
+  <div class="eyebrow"><span class="num">13.17</span><span class="kicker">Next Up</span></div>
   <h2 class="title">下週銜接</h2>
   <div class="ai-callout"><b>第十四單元：</b>★讓你的網頁上線。兩條正式路線：<b>GitHub Pages</b> 或 <b>GitHub＋Netlify</b>，都從同一個 GitHub repo 出發。評量④，並提供起始檔上車點③。</div>
-  <div class="good"><b>下週前先做一件事：</b>到 <code>github.com</code> 註冊帳號（用學校信箱或常用信箱都可以），記好帳號名稱。</div>
+  <ul class="chk card mini">
+    <li>圖片都搬進 <code>images</code> 資料夾（13.14）</li>
+    <li>到 <code>github.com</code> 註冊帳號，記好帳號名稱</li>
+  </ul>
 </section>
