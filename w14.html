@@ -345,7 +345,7 @@ ol.steps small{color:var(--ink-3)}
 <section class="slide cover" data-toc="封面" data-n="封面">
   <div class="kicker">弘光科技大學 · 多媒體遊戲發展與應用系 · 115-1 進修部</div>
   <h1 class="big">把一個資料夾<br>變成一個<em>網址</em></h1>
-  <p class="lead">第十四單元｜★GitHub Pages 靜態網頁雲端部署（提供起始檔）：GitHub Pages ／ GitHub＋Netlify 雙路線。評量④</p>
+  <p class="lead">第十四單元｜★GitHub Pages 靜態網頁雲端部署（提供起始檔）：先用範本上線，再換成自己的內容；GitHub Pages ／ GitHub＋Netlify 雙路線。評量④</p>
   <dl class="meta">
     <div><dt>Course</dt><dd>互動媒體製作（選課號 01544）</dd></div>
     <div><dt>Class</dt><dd>進修四技多遊 4 年甲班 · G501</dd></div>
@@ -360,19 +360,23 @@ ol.steps small{color:var(--ink-3)}
 <section class="slide" data-toc="14.0 本單元目錄" data-n="14.0">
   <div class="eyebrow"><span class="num">14.0</span><span class="kicker">Unit Map</span></div>
   <h2 class="title">本單元目錄</h2>
-  <p class="lead">這週是整學期最關鍵的一步：你的網頁要從「只有自己看得到」變成「任何人點網址都看得到」。</p>
-  <div class="good"><b>第一次用 GitHub？</b>最後面的<b>附錄 A0–A10</b> 把每個按鈕都寫成逐步清單，操作時開著對照。</div>
+  <p class="lead">本週要把電腦裡的網頁，變成一個任何人點了就能看到的網址。做法分兩步：<b>先上線，再換內容</b>。</p>
+  <div class="grid2">
+    <div class="flat"><span class="pill video">第一步</span><p>用老師的範本，在 GitHub 把網站開起來（14.5–14.8）。範本是完整的拉麵店網頁，不會因為檔案出錯而卡住。</p></div>
+    <div class="flat"><span class="pill f2f">第二步</span><p>網站開張後，換成你自己的內容（14.9–14.12）。W13 有作品的同學上傳作品；還沒跟上的同學直接在範本上改文字、換照片。</p></div>
+  </div>
+  <div class="good"><b>第一次用 GitHub？</b>最後面的<b>附錄 A0–A11</b> 把每個按鈕都整理成逐步清單，影片跟不上時翻到對應的附錄頁對照著做。</div>
   <div class="toc" id="toc"></div>
 </section>
 
 <section class="slide" data-toc="14.1 本週學習目標" data-n="14.1">
   <div class="eyebrow"><span class="num">14.1</span><span class="kicker">Goals</span></div>
-  <h2 class="title">看完這支影片，你能夠……</h2>
+  <h2 class="title">這單元會學到四件事</h2>
   <div class="grid2">
-    <div class="flat"><span class="pill video">理解</span><p>說出 <b>repo、commit、部署</b> 三個詞的意思</p></div>
-    <div class="flat"><span class="pill f2f">應用</span><p>用 <b>template</b> 建立自己的 GitHub repo 並上傳網站</p></div>
-    <div class="flat"><span class="pill f2f">應用</span><p>用 <b>GitHub Pages 或 Netlify</b> 其中一條路線，讓網站上線</p></div>
-    <div class="flat"><span class="pill exam">評估</span><p>依自己的需求 <b>選擇路線</b>，並說得出理由</p></div>
+    <div class="flat"><span class="pill video">理解</span><p>認識 <b>repo、commit、部署</b> 三個詞的意思</p></div>
+    <div class="flat"><span class="pill f2f">應用</span><p>用 <b>範本</b> 建立自己的 repo，以 <b>GitHub Pages 或 Netlify</b> 讓網站上線</p></div>
+    <div class="flat"><span class="pill f2f">應用</span><p>把網站 <b>換成自己的內容</b>：上傳自己的作品，或改文字、換照片</p></div>
+    <div class="flat"><span class="pill exam">評估</span><p>知道自己的 <b>「正本」</b> 在哪裡，不會誤傳舊版本蓋掉新版本</p></div>
   </div>
 </section>
 
@@ -382,11 +386,12 @@ ol.steps small{color:var(--ink-3)}
   <p class="lead">到目前為止，你的網頁只在自己的電腦裡。就像在家裡廚房煮出一碗好拉麵，但客人進不來。</p>
   <div class="flow">
     <span>你的電腦<br><small>my-site 資料夾</small></span><i>→</i>
-    <span><b>GitHub</b><br><small>雲端倉庫（放食材）</small></span><i>→</i>
-    <span><b>Pages 或 Netlify</b><br><small>店面（端給客人）</small></span><i>→</i>
+    <span><b>GitHub</b><br><small>中央倉庫</small></span><i>→</i>
+    <span><b>Pages 或 Netlify</b><br><small>店面</small></span><i>→</i>
     <span>一個網址<br><small>任何人都能點</small></span>
   </div>
-  <div class="ai-callout"><b>「部署」就是這整段路。</b>這週你會發現：倉庫只有一個（GitHub），但開店的方式有兩種，而且可以同時開。</div>
+  <div class="ai-callout"><b>「部署」就是這整段路。</b>倉庫只有一個（GitHub），開店的方式有兩種，而且可以同時開。</div>
+  <div class="good"><b>這週用「加盟」的方式開店：</b>老師的範本就像加盟店的標準裝潢，先照標準把店開張，之後再換上自己的招牌和菜色，或全部換成自己的內容。</div>
 </section>
 
 <section class="slide" data-toc="14.3 三個新名詞：repo、commit、部署" data-n="14.3">
@@ -394,10 +399,10 @@ ol.steps small{color:var(--ink-3)}
   <h2 class="title">三個新名詞</h2>
   <div class="grid3">
     <div class="card"><div class="tag brand">repo</div><p class="mini" style="margin-top:6px"><b>倉庫</b>，或稱「儲存庫」（repository 的縮寫）。放在 GitHub 上的專案資料夾，就是雲端版的 <code>my-site</code>。</p></div>
-    <div class="card"><div class="tag brand">commit</div><p class="mini" style="margin-top:6px"><b>存檔＋留紀錄</b>。每次上傳都會記下「誰、什麼時候、改了什麼」，改壞了可以回頭找。</p></div>
+    <div class="card"><div class="tag brand">commit</div><p class="mini" style="margin-top:6px"><b>存檔並保留紀錄</b>。每上傳或修改一次，都會記下「誰、什麼時候、改了什麼」。</p></div>
     <div class="card aicard"><div class="tag ai">部署</div><p class="mini" style="margin-top:6px"><b>開店</b>。把倉庫裡的檔案變成大家都看得到的網站，會得到一個網址。</p></div>
   </div>
-  <div class="note"><b>template（範本）：</b>老師準備好的 repo。你按一下「Use this template」，就會複製一份<b>屬於你自己</b>的 repo，改了不會影響別人。</div>
+  <div class="note"><b>template（範本）：</b>老師準備好的 repo。按一下「Use this template」，就會複製一份<b>屬於你自己</b>的 repo（14.5 示範）。</div>
 </section>
 
 <section class="slide" data-toc="14.4 兩條路線，怎麼選" data-n="14.4">
@@ -412,127 +417,188 @@ ol.steps small{color:var(--ink-3)}
       <thead><tr><th></th><th>路線 A：GitHub Pages</th><th>路線 B：GitHub＋Netlify</th></tr></thead>
       <tbody>
         <tr><td>帳號</td><td>GitHub</td><td>GitHub（Netlify 用 GitHub 登入）</td></tr>
-        <tr><td>設定一次</td><td>自己的 repo 要<b>再開一次 Pages</b></td><td>匯入 repo，兩個欄位<b>留空</b></td></tr>
+        <tr><td>設定一次</td><td>自己的 repo 要<b>再開一次 Pages</b>（14.6）</td><td>匯入 repo，兩個欄位<b>留空</b>（14.7）</td></tr>
         <tr><td>之後更新</td><td colspan="2" style="text-align:center">上傳到 GitHub 就自動更新</td></tr>
-        <tr><td>看得到上線紀錄</td><td>不太直觀</td><td>Deploys 頁面一目了然</td></tr>
         <tr><td>限制</td><td>repo 要公開</td><td>免費每月約可上線 20 次</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="good"><b>選路建議：</b>想少記一個帳號 → 選 A；想要好記的網址、想看上線紀錄 → 選 B。<b>兩條都開也可以</b>，同一個 repo 不用重做。評分不分路線。</div>
+  <div class="good"><b>選路建議：</b>想少記一個帳號 → 選 A；想要好記的網址 → 選 B。<b>兩條都開也可以</b>。評分不分路線。</div>
 </section>
 
-<section class="slide" data-toc="14.5 示範①：建立你的 repo" data-n="14.5">
+<section class="slide" data-toc="14.5 示範①：用範本建立 repo" data-n="14.5">
   <div class="eyebrow"><span class="num">14.5</span><span class="kicker">A · Demo 1</span></div>
-  <h2 class="title">示範①　用 template 建立你的 repo</h2>
-  <div class="stepgrid five">
-    <div class="stepbox"><div class="sn">01</div><h4>開範本</h4><p>點 TronClass 公告的範本 repo 連結，登入 GitHub</p></div>
-    <div class="stepbox"><div class="sn">02</div><h4>Use this template</h4><p>綠色按鈕 → Create a new repository</p></div>
-    <div class="stepbox"><div class="sn">03</div><h4>取名、選 Public</h4><p>名稱用小寫英文，例：<code>ramen-site</code></p></div>
-    <div class="stepbox"><div class="sn">04</div><h4>上傳你的檔案</h4><p>Add file → Upload files → 把 <code>my-site</code> <b>裡面</b>的東西拖進去</p></div>
-    <div class="stepbox"><div class="sn">05</div><h4>Commit</h4><p>按 Commit changes，完成</p></div>
+  <h2 class="title">示範①　用範本建立你的 repo</h2>
+  <div class="stepgrid">
+    <div class="stepbox"><div class="sn">01</div><h4>開範本</h4><p>登入 GitHub，點<b>創課平台</b>公告的範本網址（<code>github.com</code> 開頭）</p></div>
+    <div class="stepbox"><div class="sn">02</div><h4>Use this template</h4><p>右上綠色按鈕 → Create a new repository</p></div>
+    <div class="stepbox"><div class="sn">03</div><h4>自行命名、選 Public</h4><p>小寫英文、可用連字號，不要空格和中文。例：<code>ramen-1</code></p></div>
+    <div class="stepbox"><div class="sn">04</div><h4>Create repository</h4><p>Include all branches <b>不要勾</b>，按 Create repository</p></div>
   </div>
-  <div class="ai-callout"><b>一次拖一整批：</b>一次上傳十個檔案＝一次 commit。改了三個檔案就一起上傳，不要一個一個傳（路線 B 會用到這個習慣）。</div>
-  <div class="good"><b>逐步版：</b>沒帳號看附錄 A2；建 repo 看 A3；上傳看 A4–A6。</div>
+  <div class="grid2">
+    <div class="note"><b>確認是自己的 repo：</b>網址列是 <code>github.com/你的帳號/repo名</code>，上方看得到 <b>Settings</b> 頁籤。</div>
+    <div class="note"><b>repo 名稱會出現在網址裡：</b>路線 A 的網址是 <code>帳號.github.io/<b>repo名</b>/</code>，取個好認的名字。</div>
+  </div>
+  <div class="good"><b>逐步版：</b>沒帳號看附錄 A2（可直接用 Gmail 註冊）；建 repo 看 A3。</div>
 </section>
 
-<section class="slide" data-toc="14.6 跟做①：index.html 要在最外層" data-n="14.6">
-  <div class="eyebrow"><span class="num">14.6</span><span class="kicker">B · Follow Along 1</span></div>
-  <h2 class="title">跟做①　建好 repo，確認 index.html 在最外層</h2>
+<section class="slide" data-toc="14.6 路線 A：GitHub Pages" data-n="14.6">
+  <div class="eyebrow"><span class="num">14.6</span><span class="kicker">A · Demo 1 · Route A</span></div>
+  <h2 class="title">路線 A　GitHub Pages</h2>
+  <div class="stepgrid">
+    <div class="stepbox"><div class="sn">01</div><h4>Settings（設定）</h4><p>在<b>自己的</b> repo 上方按 Settings</p></div>
+    <div class="stepbox"><div class="sn">02</div><h4>Pages</h4><p>左側選單找 Pages</p></div>
+    <div class="stepbox"><div class="sn">03</div><h4>選來源 → Save</h4><p>Source：Deploy from a branch（從分支部署）<br>Branch：<code>main</code>（主線）＋<code>/(root)</code>（根目錄）</p></div>
+    <div class="stepbox"><div class="sn">04</div><h4>等 1–2 分鐘</h4><p><b>Actions</b> 頁籤出現綠色勾勾 → 回 Settings › Pages → <b>Visit site</b></p></div>
+  </div>
+  <div class="note"><b>最容易卡住的地方：</b>範本複製的是檔案，<b>不會複製 Pages 設定</b>。老師的範本開了 Pages，不代表你的也開了，一定要在自己的 repo 再開一次。</div>
+</section>
+
+<section class="slide" data-toc="14.7 路線 B：Netlify" data-n="14.7">
+  <div class="eyebrow"><span class="num">14.7</span><span class="kicker">A · Demo 1 · Route B</span></div>
+  <h2 class="title">路線 B　GitHub＋Netlify</h2>
+  <div class="stepgrid five">
+    <div class="stepbox"><div class="sn">01</div><h4>用 GitHub 登入</h4><p><code>netlify.com</code> → Log in／Sign up 選 GitHub</p></div>
+    <div class="stepbox"><div class="sn">02</div><h4>匯入 repo</h4><p>Add new project → Import a Git repository → <b>GitHub</b></p></div>
+    <div class="stepbox"><div class="sn">03</div><h4>授權、選 repo</h4><p>按 Authorize，清單中選自己的 repo</p></div>
+    <div class="stepbox"><div class="sn">04</div><h4>Project name</h4><p>先命名，會變成網址，例：<code>ramen-1</code> → <code>ramen-1.netlify.app</code></p></div>
+    <div class="stepbox"><div class="sn">05</div><h4>兩欄留空 → Deploy</h4><p>Branch：<code>main</code>；<b>Build command、Publish directory 都留空</b></p></div>
+  </div>
+  <div class="grid3">
+    <div class="card brandcard"><div class="tag brand">① 改好一批再上傳</div><p class="mini" style="margin-top:6px">每上傳一次就重新上線一次，免費每月約 20 次。</p></div>
+    <div class="card brandcard"><div class="tag brand">② 有人填了就清空</div><p class="mini" style="margin-top:6px">Build command 自動出現文字就清掉，不然會上線失敗。</p></div>
+    <div class="card brandcard"><div class="tag brand">③ 被暫停就換路線</div><p class="mini" style="margin-top:6px">看到「production deploys are paused」→ 同一個 repo 開路線 A，改交 GitHub Pages 網址。</p></div>
+  </div>
+  <div class="grid2">
+    <div class="flat"><h3 class="sec"><span>名稱被拒或忘了命名</span></h3><p class="mini">Project name 不能和別人重複；被拒就換一個。忘了命名會得到隨機網址，補救：Project configuration → Change project name。</p></div>
+    <div class="flat"><h3 class="sec"><span>兩欄為什麼留空</span></h3><p class="mini">那兩欄給需要「先組裝」的網站用（例如 React）。我們的網站是現成 HTML，直接端出去就好。</p></div>
+  </div>
+  <div class="note"><b>同一頁下方的「Upload your project files」不要用：</b>從那裡拖進去的網站和你的 GitHub repo 沒有連在一起，之後在 GitHub 上傳新檔案，Netlify 網站不會更新。</div>
+</section>
+
+<section class="slide" data-toc="14.8 跟做①：讓範本網站上線" data-n="14.8">
+  <div class="eyebrow"><span class="num">14.8</span><span class="kicker">B · Follow Along 1</span></div>
+  <h2 class="title">跟做①　讓範本網站上線</h2>
+  <ul class="chk card mini" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:4px 24px">
+      <li>用範本建立自己的 repo，選 Public（14.5）</li>
+      <li>選一條路線上線：路線 A 開 Pages（14.6），或路線 B 接 Netlify（14.7）</li>
+      <li>用<b>電腦</b>打開網址：看得到拉麵店，菜單三欄</li>
+      <li>用<b>手機</b>打開同一個網址：版面變一欄</li>
+      <li>把 <b>repo 網址</b>和<b>網站網址</b>都存好</li>
+  </ul>
+  <div class="scroll">
+        <table>
+          <thead><tr><th style="width:34%">狀況</th><th>先檢查</th></tr></thead>
+          <tbody>
+            <tr><td>路線 A 打開是 404</td><td>Pages 開了沒；Actions 是否還在跑，再等 1–2 分鐘</td></tr>
+            <tr><td>路線 B 上線失敗</td><td>Build command 是否被填了東西</td></tr>
+            <tr><td>出現「you don't have write access」</td><td>你在老師的 repo 上，回頭按 Use this template</td></tr>
+          </tbody>
+        </table>
+  </div>
+  <div class="good"><b>到這一步，評量④已經有兩個網址可以交，這是保底。</b>接下來把內容換成你自己的。</div>
+</section>
+
+<section class="slide" data-toc="14.9 示範②-甲組：換成自己的作品" data-n="14.9">
+  <div class="eyebrow"><span class="num">14.9</span><span class="kicker">A · Demo 2 · Group 1</span></div>
+  <h2 class="title">示範②　換成自己的內容：甲組</h2>
+  <div class="grid2">
+    <div class="card brandcard"><div class="tag brand">甲組：有 W13 作品</div><p class="mini" style="margin-top:6px">W13 用 AI Studio 做完自己的網頁。<b>正本是電腦裡的 my-site</b>，只在 VS Code 改。</p></div>
+    <div class="card aicard"><div class="tag ai">乙組：用範本（14.10）</div><p class="mini" style="margin-top:6px">還沒跟上，或作品打不開。<b>正本是 GitHub</b>，只在網頁上改。</p></div>
+  </div>
+  <p class="lead" style="margin-top:12px">兩組做的是同一件事：<b>上傳同名檔案，取代範本</b>。網站會自動換成新內容。</p>
   <div class="split">
-    <ul class="chk card mini">
-      <li>用 template 建立自己的 repo（Public）</li>
-      <li><b>上傳前檢查：</b>在 <code>index.html</code> 搜尋 <code>googleusercontent</code>，要<b>沒有結果</b>（還有就回 W13 的 13.17）</li>
-      <li>上傳 W11–W13 做好的檔案（或起始檔），<b><code>images</code> 資料夾整個拖進去</b></li>
-      <li>repo 首頁的檔案清單裡，<b>第一層就看得到 <code>index.html</code></b></li>
-      <li>複製 repo 網址存起來（評量④必繳）</li>
-    </ul>
+    <div class="card">
+      <ol class="steps">
+        <li><b>只傳網頁本身：</b><code>index.html</code>（有第二頁再加 <code>menu.html</code>）＋ <code>images</code> 資料夾。AI Studio 附帶的 <code>package.json</code>、<code>src</code> 等 React 空殼<b>不用傳</b>。</li>
+        <li>在 <code>index.html</code> 搜尋 <code>googleusercontent</code>，要<b>沒有結果</b>（W13 圖片搬家）。</li>
+        <li>repo 首頁 → <b>Add file → Upload files</b>，進到 <code>my-site</code> <b>裡面</b>選取上述檔案，<b>拖</b>進瀏覽器。</li>
+        <li>說明寫「換成我的 W13 作品」，選 <b>Commit directly to the main branch</b> → Commit changes。</li>
+        <li>1–2 分鐘後開網站，<span class="kbd">Ctrl</span>+<span class="kbd">F5</span>。</li>
+      </ol>
+    </div>
     <div class="compare" style="grid-template-columns:1fr">
-      <div class="card ok"><div class="tag" style="color:var(--ok)">○ 對</div><pre class="code">ramen-site/
+      <div class="card ok"><div class="tag" style="color:var(--ok)">○ 對</div><pre class="code">ramen-1/
 ├── index.html
 └── images/</pre></div>
-      <div class="card bad"><div class="tag brand">✗ 多包了一層</div><pre class="code">ramen-site/
+      <div class="card bad"><div class="tag brand">✗ 多包了一層（網站 404）</div><pre class="code">ramen-1/
 └── my-site/
     ├── index.html
     └── images/</pre></div>
     </div>
   </div>
+  <div class="good"><b>逐步版：</b>附錄 A4–A6。範本留下用不到的圖片（<code>menu-1.jpg</code> 等）可照 A8 刪掉，留著也不影響網站。</div>
 </section>
 
-<section class="slide" data-toc="14.7 起始檔上車點③" data-n="14.7">
-  <div class="eyebrow"><span class="num">14.7</span><span class="kicker">Starter File</span></div>
-  <h2 class="title">起始檔上車點③</h2>
-  <p class="lead">W11–W13 沒跟上？老師的範本 repo 本身就是起始檔：已經有完整的網頁、JS 互動和自適應版面。</p>
+<section class="slide" data-toc="14.10 示範②-乙組：改文字、換照片" data-n="14.10">
+  <div class="eyebrow"><span class="num">14.10</span><span class="kicker">A · Demo 2 · Group 2</span></div>
+  <h2 class="title">示範②　換成自己的內容：乙組</h2>
+  <p class="lead">不用下載任何檔案，全部在 GitHub 網頁上完成。</p>
   <div class="grid2">
-    <div class="card aicard"><div class="tag ai">怎麼用</div><p class="mini" style="margin-top:6px">照 14.5 用 template 建好 repo 後，直接在 GitHub 網頁上點檔案 → 右上鉛筆圖示編輯，把 <code>TODO</code> 的地方換成你的品牌內容。</p></div>
-    <div class="card brandcard"><div class="tag brand">能拿到哪一級</div><p class="mini" style="margin-top:6px">成功上線＝最低 A 級。要到 B 級以上，需要替換成自己的原創內容並延伸。</p></div>
-  </div>
-  <div class="good"><b>使用起始檔不扣分。</b>能上線，你就趕上全班了。</div>
-</section>
-
-<section class="slide" data-toc="14.8 示範②-A：GitHub Pages" data-n="14.8">
-  <div class="eyebrow"><span class="num">14.8</span><span class="kicker">A · Demo 2 · Route A</span></div>
-  <h2 class="title">示範②-A　GitHub Pages</h2>
-  <div class="stepgrid">
-    <div class="stepbox"><div class="sn">01</div><h4>Settings</h4><p>在<b>自己的</b> repo 上方按 Settings</p></div>
-    <div class="stepbox"><div class="sn">02</div><h4>Pages</h4><p>左側選單找 Pages</p></div>
-    <div class="stepbox"><div class="sn">03</div><h4>選來源</h4><p>Deploy from a branch → <code>main</code> → <code>/(root)</code> → Save</p></div>
-    <div class="stepbox"><div class="sn">04</div><h4>等 1–2 分鐘</h4><p>重新整理，上方出現網址</p></div>
-  </div>
-  <div class="note"><b>最大卡點：</b>template 複製的是檔案，<b>不會複製 Pages 設定</b>。老師的範本開了 Pages，不代表你的也開了，一定要在自己的 repo 再開一次。</div>
-</section>
-
-<section class="slide" data-toc="14.9 示範②-B：GitHub＋Netlify" data-n="14.9">
-  <div class="eyebrow"><span class="num">14.9</span><span class="kicker">A · Demo 2 · Route B</span></div>
-  <h2 class="title">示範②-B　GitHub＋Netlify</h2>
-  <div class="stepgrid">
-    <div class="stepbox"><div class="sn">01</div><h4>用 GitHub 登入</h4><p>到 <code>netlify.com</code>，Sign up／Log in 選 GitHub</p></div>
-    <div class="stepbox"><div class="sn">02</div><h4>匯入專案</h4><p>Add new project（舊介面叫 Add new site）→ Import an existing project → GitHub</p></div>
-    <div class="stepbox"><div class="sn">03</div><h4>授權、選 repo</h4><p>按 Authorize，清單中選你的 repo</p></div>
-    <div class="stepbox"><div class="sn">04</div><h4>兩欄留空 → Deploy</h4><p>Branch：<code>main</code>；<b>Build command、Publish directory 都留空</b></p></div>
+    <div class="card">
+      <h3 class="sec"><span>改文字</span></h3>
+      <ol class="steps">
+        <li>在 repo 點 <code>index.html</code> → 右上<b>鉛筆</b>圖示。</li>
+        <li><span class="kbd">Ctrl</span>+<span class="kbd">F</span> 搜尋 <code>TODO</code>，共 8 項（店名、標語、地址、商品、店主的話、營業時間、頁尾）。</li>
+        <li>改完按右上 <b>Commit changes</b> → 選 main → 再按一次 Commit changes。</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3 class="sec"><span>換照片</span></h3>
+      <ol class="steps">
+        <li>檔案總管 <b>檢視 → 顯示 → 勾選「副檔名」</b>。</li>
+        <li>照片改成和範本<b>一模一樣的檔名</b>：<code>menu-1.jpg</code>、<code>menu-2.jpg</code>、<code>menu-3.jpg</code>、<code>logo.png</code>。</li>
+        <li>在 repo <b>先點進 <code>images</code> 資料夾</b>，在資料夾裡按 Add file → Upload files，拖入照片。</li>
+        <li>Commit 選 main，1–2 分鐘後網站 <span class="kbd">Ctrl</span>+<span class="kbd">F5</span>。</li>
+      </ol>
+    </div>
   </div>
   <div class="grid2">
-    <div class="flat"><h3 class="sec"><span>改一個好記的網址</span></h3><p class="mini">Project configuration → Change project name，例：<code>ramen12-s1234</code> → 網址變成 <code>ramen12-s1234.netlify.app</code></p></div>
-    <div class="flat"><h3 class="sec"><span>為什麼兩欄要留空</span></h3><p class="mini">那兩欄是給需要「先組裝」的網站用的（例如 React）。你的網站是現成的 HTML，不用組裝，Netlify 直接端出去就好。</p></div>
+    <div class="note"><b>常見錯誤：</b>檔名變成 <code>menu-1.jpg.jpg</code>（沒開副檔名）；在 repo 首頁直接拖，照片跑到最外層，沒取代 <code>images</code> 裡那張。</div>
+    <div class="good"><b>照片建議：</b>橫式、一張 1 MB 以內，範本會自動裁切。程式碼完全不用改。逐步版看附錄 A11。</div>
   </div>
+  <div class="ai-callout"><b>能拿到幾分：</b>用範本上線、不扣分，最低 70 分；換成你自己的原創內容並延伸，可以到 90 分以上。</div>
 </section>
 
-<section class="slide" data-toc="14.10 Netlify 的三條使用規則" data-n="14.10">
-  <div class="eyebrow"><span class="num">14.10</span><span class="kicker">Route B Rules</span></div>
-  <h2 class="title">走路線 B，記住三條規則</h2>
-  <div class="grid3">
-    <div class="card brandcard"><div class="tag brand">① 改好一批再上傳</div><p class="mini" style="margin-top:6px">每上傳（commit）一次，Netlify 就重新上線一次。免費方案每月大約 20 次，在 VS Code 確認好再一次傳。</p></div>
-    <div class="card brandcard"><div class="tag brand">② 有人填了就清空</div><p class="mini" style="margin-top:6px">如果 Build command 自動出現文字，清掉它，不然會上線失敗。</p></div>
-    <div class="card brandcard"><div class="tag brand">③ 被暫停就換路線</div><p class="mini" style="margin-top:6px">看到「production deploys are paused」：網站還在，但新改動上不去。直接在同一個 repo 開路線 A，交 Pages 網址。</p></div>
-  </div>
-  <div class="ai-callout"><b>Deploys 頁面是你的除錯證據：</b>每次上線成功或失敗都有紀錄。失敗時截圖存起來，W15 和期末「除錯歷程」用得到。</div>
-</section>
-
-<section class="slide" data-toc="14.11 跟做②：讓你的網站上線" data-n="14.11">
+<section class="slide" data-toc="14.11 跟做②：換內容並驗收" data-n="14.11">
   <div class="eyebrow"><span class="num">14.11</span><span class="kicker">B · Follow Along 2</span></div>
-  <h2 class="title">跟做②　讓你的網站上線</h2>
-  <ul class="chk card mini">
-    <li>選一條路線（14.4），照 14.8 或 14.9 完成</li>
-    <li>用<b>電腦</b>打開網址：畫面跟本機一樣嗎？</li>
-    <li>用<b>手機</b>打開網址：W13 改的自適應版面正常嗎？</li>
-    <li>傳給一位朋友，請他點開（確認不是只有你看得到）</li>
-    <li>複製網址，和 repo 網址一起存好</li>
-  </ul>
-  <div class="note"><b>本機正常、上線破圖？</b>九成是檔名大小寫。<code>Logo.PNG</code> 和程式裡寫的 <code>logo.png</code> 在伺服器上是兩個檔案。W15 會專門處理。</div>
+  <h2 class="title">跟做②　換成自己的內容並驗收</h2>
+  <div class="grid2">
+    <ul class="chk card mini">
+      <li><b>甲組：</b>上傳自己的作品，網站換成你的網頁</li>
+      <li><b>乙組：</b>至少改完 TODO-1～TODO-3（店名、標語），換掉至少一張照片</li>
+      <li>電腦、手機各開一次網址</li>
+      <li>傳給一位朋友點開（確認不是只有你看得到）</li>
+    </ul>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>照片沒換掉？依序檢查</th></tr></thead>
+        <tbody>
+          <tr><td>1. 是不是傳到最外層，沒進 <code>images</code></td></tr>
+          <tr><td>2. 檔名是不是變成 <code>menu-1.jpg.jpg</code></td></tr>
+          <tr><td>3. 大小寫：<code>Menu-1.JPG</code> 和 <code>menu-1.jpg</code> 在網站上是兩個不同的檔案</td></tr>
+          <tr><td>4. 按 <span class="kbd">Ctrl</span>+<span class="kbd">F5</span>，可能是瀏覽器記住了舊畫面</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </section>
 
 <section class="slide" data-toc="14.12 之後怎麼更新網站" data-n="14.12">
   <div class="eyebrow"><span class="num">14.12</span><span class="kicker">Update Loop</span></div>
   <h2 class="title">之後怎麼更新網站</h2>
-  <p class="lead">設定只做一次。之後每次修改，流程都一樣：</p>
-  <div class="flow">
-    <span>VS Code 修改</span><i>→</i><span>本機預覽確認</span><i>→</i><span>GitHub：Upload files<br><small>（同名檔案會被覆蓋）</small></span><i>→</i><span>Commit<br><small>選 main</small></span><i>→</i><span>1–2 分鐘後網站自動更新</span>
-  </div>
-  <div class="good"><b>逐步版：</b>附錄 A7（含「更新 images 裡的圖片」）；刪檔、改名看 A8；網站沒變看 A10。</div>
+  <p class="lead">店開好之後一定還會再改。流程一樣是「上傳同名檔案，取代」：</p>
   <div class="grid2">
-    <div class="flat"><h3 class="sec"><span>盡量不要在 GitHub 網頁上改</span></h3><p class="mini">鉛筆圖示改完，本機那份就變舊了，下次上傳會<b>把網頁上的修改蓋掉</b>。所有修改都在 VS Code 做（附錄 A9）。<br><small>用起始檔、沒有本機檔案的同學例外。</small></p></div>
-    <div class="flat"><h3 class="sec"><span>樣式不見了？</span></h3><p class="mini">Stitch 的 Tailwind 是從網路載入的（W10 那一行 <code>&lt;script&gt;</code>），沒有網路時樣式會消失，這是正常的。</p></div>
+    <div class="card brandcard"><div class="tag brand">甲組</div>
+      <ol class="steps"><li>VS Code 修改、存檔</li><li>Live Server 預覽確認</li><li>repo → Upload files，<b>只傳改過的檔案</b></li><li>Commit，選 main</li></ol></div>
+    <div class="card aicard"><div class="tag ai">乙組</div>
+      <ol class="steps"><li>文字：點檔案 → <b>鉛筆</b>修改</li><li>照片：進 <code>images</code> 上傳<b>同名</b>照片</li><li>Commit，選 main</li></ol></div>
   </div>
+  <div class="grid2">
+    <div class="note"><b>上傳不會幫你刪檔：</b>要刪的話，點進該檔案 → 右上 <b>…</b> → Delete file（附錄 A8）。</div>
+    <div class="flat"><h3 class="sec"><span>樣式不見了？</span></h3><p class="mini">Tailwind 是從網路載入的（W10 那一行 <code>&lt;script&gt;</code>），沒有網路時樣式會消失，這是正常的。</p></div>
+  </div>
+  <div class="good"><b>逐步版：</b>附錄 A7；三條守則看 A9；網站沒變看 A10。</div>
 </section>
 
 <section class="slide" data-toc="14.13 本週任務：評量④" data-n="14.13">
@@ -546,15 +612,16 @@ ol.steps small{color:var(--ink-3)}
     </ol></div>
   <div class="grid2">
     <div class="good"><b>繳交前自我檢查：</b>用無痕視窗打開網站網址，確認不用登入就看得到。</div>
-    <div class="note"><b>真的上不了線？</b>W15 面授就是部署除錯，帶著 repo 網址和錯誤截圖來，現場一起處理。</div>
+    <div class="note"><b>評分：</b>用範本上線最低 70 分；換成自己的原創內容並延伸，可以到 90 分以上。</div>
   </div>
 </section>
 
 <section class="slide" data-toc="14.14 下週銜接" data-n="14.14">
   <div class="eyebrow"><span class="num">14.14</span><span class="kicker">Next Up</span></div>
   <h2 class="title">下週銜接</h2>
+  <div class="note"><b>真的上不了線，或照片怎麼換都不對？</b>請利用下週教室上課時間，把檔案、repo 網址和截圖帶來討論。</div>
   <div class="ai-callout"><b>第十五單元（面授）：</b>部署除錯與期末專案診斷。兩兩互換網址用手機測試，找出問題、修好、留下修正前後的證據。12/25 行憲紀念日，本週沒有非同步課程。</div>
-  <div class="good"><b>下週帶來：</b>你的 repo 網址、網站網址、手機（充好電）。</div>
+  <div class="good"><b>下週帶來：</b>你的檔案、repo 網址、網站網址、手機（充好電）。</div>
 </section>
 
 <section class="slide" data-toc="附錄 A0 逐步操作手冊：怎麼用" data-n="A0">
@@ -567,14 +634,15 @@ ol.steps small{color:var(--ink-3)}
       <tbody>
         <tr><td>A1</td><td>三個地方：本機、GitHub、網站</td><td>開始前先看，搞懂檔案在哪</td></tr>
         <tr><td>A2</td><td>註冊 GitHub 帳號</td><td>還沒有帳號</td></tr>
-        <tr><td>A3</td><td>用範本建立自己的 repo</td><td>對應 14.5 第 1–3 步</td></tr>
-        <tr><td>A4</td><td>上傳前整理本機資料夾</td><td>對應 14.6 上傳前檢查</td></tr>
-        <tr><td>A5</td><td>第一次上傳</td><td>對應 14.5 第 4–5 步</td></tr>
-        <tr><td>A6</td><td>確認上傳正確、傳錯怎麼修</td><td>上傳完馬上做</td></tr>
+        <tr><td>A3</td><td>用範本建立自己的 repo</td><td>對應 14.5</td></tr>
+        <tr><td>A4</td><td>甲組：上傳前整理本機資料夾</td><td>對應 14.9</td></tr>
+        <tr><td>A5</td><td>甲組：上傳作品取代範本</td><td>對應 14.9</td></tr>
+        <tr><td>A6</td><td>甲組：確認上傳正確、傳錯怎麼修</td><td>上傳完馬上做</td></tr>
         <tr><td>A7</td><td>之後更新網站</td><td>對應 14.12，每次修改都用</td></tr>
         <tr><td>A8</td><td>刪除、改名檔案</td><td>需要時</td></tr>
         <tr><td>A9</td><td>三條守則：避免改來改去蓋掉</td><td>一定要看</td></tr>
         <tr><td>A10</td><td>網站沒更新？快速檢查</td><td>出問題時</td></tr>
+        <tr><td>A11</td><td>乙組：改文字、換照片</td><td>對應 14.10</td></tr>
       </tbody>
     </table>
   </div>
@@ -594,13 +662,13 @@ ol.steps small{color:var(--ink-3)}
       <tbody>
         <tr><td>比喻</td><td>自家廚房</td><td>中央倉庫</td><td>店面</td></tr>
         <tr><td>在哪裡看</td><td>檔案總管、VS Code</td><td>瀏覽器開 repo 網址</td><td>瀏覽器開網站網址</td></tr>
-        <tr><td>在哪裡改</td><td><b>VS Code（建議只在這裡改）</b></td><td>只負責「收貨」：Upload files</td><td><b>不能直接改</b></td></tr>
+        <tr><td>在哪裡改</td><td><b>甲組：VS Code</b></td><td>甲組：只收上傳的檔案<br><b>乙組：網頁上用鉛筆改</b></td><td><b>不能直接改</b></td></tr>
         <tr><td>怎麼更新</td><td>存檔就更新</td><td>上傳＋Commit 才更新</td><td>repo 更新後 1–2 分鐘自動跟上</td></tr>
       </tbody>
     </table>
   </div>
   <div class="note"><b>重點：</b>三個地方<b>不會自動互相同步</b>。在 VS Code 存檔，GitHub 和網站都不會變；一定要手動上傳到 GitHub，網站才會跟著更新。</div>
-  <div class="good"><b>本機是正本：</b>所有修改都在 VS Code 做，GitHub 只負責收你上傳的檔案。這樣永遠只有一份是「最新的」，不會互相蓋掉。<small>（用 14.7 起始檔、完全沒有本機檔案的同學例外：你的正本就是 GitHub，直接在網頁上改即可。）</small></div>
+  <div class="good"><b>正本只有一份：</b>甲組（有 W13 作品）的正本是電腦裡的 <code>my-site</code>，只在 VS Code 改，GitHub 只負責收上傳的檔案；乙組（用範本）的正本就是 GitHub，只在網頁上改。正本只有一份，就不會互相蓋掉。</div>
 </section>
 
 <section class="slide" data-toc="附錄 A2 註冊 GitHub 帳號" data-n="A2">
@@ -610,7 +678,7 @@ ol.steps small{color:var(--ink-3)}
     <div class="card">
       <ol class="steps">
         <li>開啟 <code>https://github.com</code>，按右上 <b>Sign up</b>。</li>
-        <li>輸入 <b>Email</b>（學校或個人信箱都可以）→ 設定 <b>Password</b>。</li>
+        <li>輸入 <b>Email</b>（可直接用 Gmail，學校信箱也可以）→ 設定 <b>Password</b>。</li>
         <li>設定 <b>Username</b>：用<b>小寫英文＋數字</b>，例：<code>hk-s1234567</code>。<br><small>它會變成網址的一部分（<code>hk-s1234567.github.io</code>），之後最好不要改。</small></li>
         <li>完成「我不是機器人」驗證。</li>
         <li>到信箱收 GitHub 寄來的<b>驗證碼</b>，輸入後按 Continue。</li>
@@ -632,15 +700,15 @@ ol.steps small{color:var(--ink-3)}
   <div class="split">
     <div class="card">
       <ol class="steps">
-        <li>登入 GitHub 後，點 <b>TronClass 公告的範本 repo 連結</b>。</li>
+        <li>登入 GitHub 後，點<b>創課平台</b>公告的範本網址（<code>github.com</code> 開頭）。</li>
         <li>按右上綠色 <b>Use this template</b> → 選 <b>Create a new repository</b>。</li>
         <li><b>Owner</b>：確認是<b>你自己的帳號</b>。</li>
-        <li><b>Repository name</b>：小寫英文、可用連字號，例：<code>ramen-site</code>。<small>不要空格、不要中文。</small></li>
+        <li><b>Repository name</b>：自行命名，小寫英文、可用連字號，例：<code>ramen-1</code>。<small>不要空格、不要中文；這個名稱會出現在路線 A 的網址裡。</small></li>
         <li>Description（說明）可不填。</li>
         <li>選 <b>Public</b>。<small>（GitHub Pages 免費版需要公開）</small></li>
         <li><b>Include all branches</b>：<b>不要勾</b>。</li>
         <li>按綠色 <b>Create repository</b>，等幾秒。</li>
-        <li>看瀏覽器網址列：要是 <code>github.com/<b>你的帳號</b>/ramen-site</code>。</li>
+        <li>看瀏覽器網址列：要是 <code>github.com/<b>你的帳號</b>/repo名</code>。</li>
         <li>把這個網址複製下來存好（評量④必繳）。</li>
       </ol>
     </div>
@@ -651,9 +719,9 @@ ol.steps small{color:var(--ink-3)}
   </div>
 </section>
 
-<section class="slide" data-toc="附錄 A4 上傳前整理本機資料夾" data-n="A4">
+<section class="slide" data-toc="附錄 A4 甲組：上傳前整理本機資料夾" data-n="A4">
   <div class="eyebrow"><span class="num">A4</span><span class="kicker">Prepare Local Folder</span></div>
-  <h2 class="title">上傳前：先把本機資料夾整理好</h2>
+  <h2 class="title">甲組｜上傳前：先把本機資料夾整理好</h2>
   <div class="split">
     <div class="card">
       <ol class="steps">
@@ -674,24 +742,25 @@ ol.steps small{color:var(--ink-3)}
     └── ramen-01.jpg</pre></div>
       <div class="card bad"><div class="tag brand">✗ 上傳前要清掉</div><pre class="code">code.html      → 改名 index.html
 DESIGN.md、screen.png → 不需要上傳
-stitch_.zip    → 不需要上傳</pre></div>
+stitch_.zip    → 不需要上傳
+package.json、src/ 等  → AI Studio 的 React 空殼，不需要上傳</pre></div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-toc="附錄 A5 第一次上傳" data-n="A5">
+<section class="slide" data-toc="附錄 A5 甲組：上傳作品取代範本" data-n="A5">
   <div class="eyebrow"><span class="num">A5</span><span class="kicker">First Upload</span></div>
-  <h2 class="title">第一次上傳：本機 → GitHub</h2>
+  <h2 class="title">甲組｜上傳作品，取代範本</h2>
   <div class="split">
     <div class="card">
       <ol class="steps">
         <li>瀏覽器開啟<b>自己的</b> repo 首頁。</li>
         <li>按檔案清單上方的 <b>Add file</b> → <b>Upload files</b>。</li>
         <li>把瀏覽器和檔案總管<b>左右並排</b>（<span class="kbd">Win</span>+<span class="kbd">←</span>／<span class="kbd">→</span>）。</li>
-        <li>在檔案總管<b>進入 <code>my-site</code> 裡面</b>，按 <span class="kbd">Ctrl</span>+<span class="kbd">A</span> 全選。</li>
+        <li>在檔案總管<b>進入 <code>my-site</code> 裡面</b>，選取 <code>index.html</code>（有第二頁再加 <code>menu.html</code>）和 <code>images</code> 資料夾。<small>只剩這些檔案時可直接 <span class="kbd">Ctrl</span>+<span class="kbd">A</span> 全選。</small></li>
         <li>把選取的東西<b>拖曳</b>到瀏覽器的「Drag files here」區域。<small>要用拖的：「choose your files」按鈕選不了資料夾，<code>images</code> 會傳不上去。</small></li>
         <li>等下方清單出現所有檔案（含 <code>images/xxx.png</code>），進度條跑完。</li>
-        <li>往下捲到 <b>Commit changes</b>，第一格寫說明，例：<code>上傳 W13 完成版</code>。</li>
+        <li>往下捲到 <b>Commit changes</b>，第一格寫說明，例：<code>換成我的 W13 作品</code>。</li>
         <li>選項確認是 <b>Commit directly to the main branch</b>。</li>
         <li>按綠色 <b>Commit changes</b>。</li>
       </ol>
@@ -704,7 +773,7 @@ stitch_.zip    → 不需要上傳</pre></div>
   </div>
 </section>
 
-<section class="slide" data-toc="附錄 A6 確認上傳正確、傳錯怎麼修" data-n="A6">
+<section class="slide" data-toc="附錄 A6 甲組：確認上傳正確、傳錯怎麼修" data-n="A6">
   <div class="eyebrow"><span class="num">A6</span><span class="kicker">Check &amp; Fix</span></div>
   <h2 class="title">上傳完馬上檢查，傳錯怎麼修</h2>
   <div class="card">
@@ -731,7 +800,7 @@ stitch_.zip    → 不需要上傳</pre></div>
 
 <section class="slide" data-toc="附錄 A7 之後更新網站" data-n="A7">
   <div class="eyebrow"><span class="num">A7</span><span class="kicker">Update</span></div>
-  <h2 class="title">之後每次修改：照這個順序更新</h2>
+  <h2 class="title">之後每次修改：照這個順序更新（甲組）</h2>
   <div class="split">
     <div class="card">
       <ol class="steps">
@@ -748,6 +817,7 @@ stitch_.zip    → 不需要上傳</pre></div>
       <div class="note"><b>更新資料夾裡的檔案（例如 <code>images/logo.png</code>）：</b>在 repo 首頁直接拖 <code>logo.png</code>，它會跑到<b>最外層</b>，不會取代 <code>images</code> 裡那張。兩種正確做法擇一：<br>
         ① 先在 repo 點進 <code>images</code> 資料夾，<b>在資料夾裡</b>按 Add file → Upload files，再拖 <code>logo.png</code>；<br>
         ② 在 repo 首頁，把本機<b>整個 <code>images</code> 資料夾</b>拖進去。</div>
+      <div class="note" style="margin-top:12px"><b>乙組：</b>文字直接在 GitHub 點檔案 → 鉛筆修改；照片照附錄 A11 上傳同名檔。</div>
       <div class="good" style="margin-top:12px"><b>走路線 B（Netlify）的同學：</b>每 Commit 一次就上線一次（每月約 20 次）。改完一批、預覽確認，再<b>一次</b>上傳。</div>
     </div>
   </div>
@@ -783,13 +853,13 @@ stitch_.zip    → 不需要上傳</pre></div>
   <div class="eyebrow"><span class="num">A9</span><span class="kicker">Three Rules</span></div>
   <h2 class="title">三條守則：避免改來改去、互相蓋掉</h2>
   <div class="grid3">
-    <div class="card brandcard"><div class="tag brand">① 只在 VS Code 改</div><p class="mini" style="margin-top:6px">GitHub 網頁上的鉛筆很方便，但改了以後本機那份就變舊了。下次你從本機上傳，<b>網頁上的修改就被蓋掉</b>，而且不會有任何警告。</p></div>
+    <div class="card brandcard"><div class="tag brand">① 正本只有一份</div><p class="mini" style="margin-top:6px">甲組只在 VS Code 改；乙組只在 GitHub 網頁改。甲組在網頁上用鉛筆改了東西，下次從電腦上傳舊檔，<b>網頁上的修改就被蓋掉</b>，而且不會有任何警告。</p></div>
     <div class="card brandcard"><div class="tag brand">② 一律選 main</div><p class="mini" style="margin-top:6px">每次 Commit 都選 <b>Commit directly to the main branch</b>。選到另一個會多一條分支（名稱像 <code>帳號-patch-1</code>），網站不會更新。</p></div>
-    <div class="card brandcard"><div class="tag brand">③ 一台電腦一份正本</div><p class="mini" style="margin-top:6px">學校、家裡兩台電腦都有 <code>my-site</code>？只認<b>一份</b>當正本。換電腦時，先從 GitHub 下載最新檔案覆蓋那台的資料夾，再開始改。</p></div>
+    <div class="card brandcard"><div class="tag brand">③ 兩台電腦只認一份</div><p class="mini" style="margin-top:6px">甲組學校、家裡兩台電腦都有 <code>my-site</code>？只認<b>一份</b>當正本。換電腦時，先從 GitHub 下載最新檔案覆蓋那台的資料夾，再開始改。</p></div>
   </div>
   <div class="split" style="margin-top:12px">
-    <div class="note"><b>已經在網頁上改了怎麼辦：</b>在 VS Code 把<b>同樣的修改再做一次</b>；或在 GitHub 點該檔案 → 右上 <b>下載圖示（Download raw file）</b>，用下載的檔案取代本機那份。</div>
-    <div class="note"><b>已經多一條分支了：</b>repo 上方會出現黃色提示 → 按 <b>Compare &amp; pull request</b> → <b>Create pull request</b> → <b>Merge pull request</b> → <b>Confirm merge</b> → <b>Delete branch</b>。看不懂就截圖帶到 W15。</div>
+    <div class="note"><b>甲組已經在網頁上改了怎麼辦：</b>在 VS Code 把<b>同樣的修改再做一次</b>；或在 GitHub 點該檔案 → 右上 <b>下載圖示（Download raw file）</b>，用下載的檔案取代本機那份。</div>
+    <div class="note"><b>已經多一條分支了：</b>repo 上方會出現黃色提示 → 按 <b>Compare &amp; pull request</b> → <b>Create pull request</b> → <b>Merge pull request</b> → <b>Confirm merge</b> → <b>Delete branch</b>。看不懂就截圖帶到下週。</div>
   </div>
   <div class="good"><b>換電腦時下載整個 repo：</b>repo 首頁綠色 <b>Code</b> → <b>Download ZIP</b> → 解壓縮，取代舊的 <code>my-site</code> 內容。</div>
 </section>
@@ -811,6 +881,38 @@ stitch_.zip    → 不需要上傳</pre></div>
     </table>
   </div>
   <div class="good"><b>六項都對還是不行：</b>W15 面授就是部署除錯，帶著 repo 網址、網站網址和截圖來。</div>
+</section>
+
+<section class="slide" data-toc="附錄 A11 乙組：改文字、換照片" data-n="A11">
+  <div class="eyebrow"><span class="num">A11</span><span class="kicker">Group 2 · Template</span></div>
+  <h2 class="title">乙組：在範本上改文字、換照片</h2>
+  <p class="lead">乙組的正本是 GitHub，<b>全部在網頁上完成，不用下載任何檔案</b>。</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 class="sec"><span>改文字（8 個 TODO）</span></h3>
+      <ol class="steps">
+        <li>在自己的 repo 點 <code>index.html</code>。</li>
+        <li>右上<b>鉛筆</b>圖示（Edit this file）。</li>
+        <li>點一下程式碼區，按 <span class="kbd">Ctrl</span>+<span class="kbd">F</span> 搜尋 <code>TODO</code>。</li>
+        <li>依序修改：TODO-1 分頁標題、TODO-2 左上店名、TODO-3 主標題與標語、TODO-4 地圖地址、TODO-5 三項商品、TODO-6 店主的話、TODO-7 營業時間與地址、TODO-8 頁尾。<small>只改引號或標籤之間的文字，不要刪到 <code>&lt;</code> <code>&gt;</code> 符號。</small></li>
+        <li>右上 <b>Commit changes</b> → 選 <b>Commit directly to the main branch</b> → 再按一次 <b>Commit changes</b>。</li>
+        <li>1–2 分鐘後開網站，<span class="kbd">Ctrl</span>+<span class="kbd">F5</span>。</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3 class="sec"><span>換照片（同名取代）</span></h3>
+      <ol class="steps">
+        <li>檔案總管上方 <b>檢視 → 顯示 → 勾選「副檔名」</b>。</li>
+        <li>確認照片是 <code>.jpg</code>。手機的 <code>.heic</code>、<code>.png</code> 改檔名沒用，要先轉檔（或用手機截圖再傳到電腦）。</li>
+        <li>改成範本的檔名：<code>menu-1.jpg</code>、<code>menu-2.jpg</code>、<code>menu-3.jpg</code>；左上小圖是 <code>logo.png</code>。<small>全小寫，不要多一個 <code>.jpg</code>。</small></li>
+        <li>在 repo <b>點進 <code>images</code> 資料夾</b>。</li>
+        <li><b>在資料夾裡</b>按 Add file → Upload files，拖入照片。</li>
+        <li>Commit 選 main → Commit changes。</li>
+        <li>點 <code>images</code> 確認：檔案數量沒有變多（變多代表檔名不同，沒取代到）。</li>
+      </ol>
+    </div>
+  </div>
+  <div class="note"><b>改壞了怎麼辦：</b>repo 首頁點 <b>Commits</b>（時鐘圖示），找到改壞前那一筆，點進去看原本的內容，照著改回來。看不懂就截圖帶到下週。</div>
 </section>
 </main>
 
