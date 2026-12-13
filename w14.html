@@ -464,6 +464,7 @@ ol.steps small{color:var(--ink-3)}
     <div class="stepbox"><div class="sn">04</div><h4>Project name</h4><p>先命名，會變成網址，例：<code>ramen-1</code> → <code>ramen-1.netlify.app</code></p></div>
     <div class="stepbox"><div class="sn">05</div><h4>兩欄留空 → Deploy</h4><p>Branch：<code>main</code>；<b>Build command、Publish directory 都留空</b></p></div>
   </div>
+  <div class="note"><b>最後一步一定要做：Make public。</b>新專案預設是 <b>Private</b>（專案名稱旁有鎖頭），別人打開只會看到「This site is private」。看到 Published 後，在專案首頁按藍綠色的 <b>Make public</b>，鎖頭消失才算正式公開。</div>
   <div class="grid3">
     <div class="card brandcard"><div class="tag brand">① 改好一批再上傳</div><p class="mini" style="margin-top:6px">每上傳一次就重新上線一次，免費每月約 20 次。</p></div>
     <div class="card brandcard"><div class="tag brand">② 有人填了就清空</div><p class="mini" style="margin-top:6px">Build command 自動出現文字就清掉，不然會上線失敗。</p></div>
@@ -483,7 +484,7 @@ ol.steps small{color:var(--ink-3)}
       <li>用範本建立自己的 repo，選 Public（14.5）</li>
       <li>選一條路線上線：路線 A 開 Pages（14.6），或路線 B 接 Netlify（14.7）</li>
       <li>用<b>電腦</b>打開網址：看得到拉麵店，菜單三欄</li>
-      <li>用<b>手機</b>打開同一個網址：版面變一欄</li>
+      <li>用<b>手機</b>打開同一個網址：版面變一欄<br><small>路線 B：手機沒登入 Netlify，看到「This site is private」就是還沒 Make public</small></li>
       <li>把 <b>repo 網址</b>和<b>網站網址</b>都存好</li>
   </ul>
   <div class="scroll">
@@ -492,6 +493,7 @@ ol.steps small{color:var(--ink-3)}
           <tbody>
             <tr><td>路線 A 打開是 404</td><td>Pages 開了沒；Actions 是否還在跑，再等 1–2 分鐘</td></tr>
             <tr><td>路線 B 上線失敗</td><td>Build command 是否被填了東西</td></tr>
+            <tr><td>路線 B 別人打開顯示「This site is private」</td><td>還沒按 <b>Make public</b>：回 Netlify 專案首頁按下去</td></tr>
             <tr><td>出現「you don't have write access」</td><td>你在老師的 repo 上，回頭按 Use this template</td></tr>
           </tbody>
         </table>
@@ -611,7 +613,7 @@ ol.steps small{color:var(--ink-3)}
       <li><b>公開網站網址</b>（擇一）：GitHub Pages 或 Netlify。兩個都有的話，註明哪一個是主網址</li>
     </ol></div>
   <div class="grid2">
-    <div class="good"><b>繳交前自我檢查：</b>用無痕視窗打開網站網址，確認不用登入就看得到。</div>
+    <div class="good"><b>繳交前自我檢查：</b>用無痕視窗打開網站網址，確認不用登入就看得到（路線 B 出現「This site is private」＝還沒按 Make public）。</div>
     <div class="note"><b>評分：</b>用範本上線最低 70 分；換成自己的原創內容並延伸，可以到 90 分以上。</div>
   </div>
 </section>
@@ -876,11 +878,12 @@ package.json、src/ 等  → AI Studio 的 React 空殼，不需要上傳</pre><
         <tr><td>3</td><td>在 main 上嗎</td><td>左上分支按鈕是不是 <code>main</code></td><td>照 A9「已經多一條分支」合併回 main</td></tr>
         <tr><td>4</td><td>檔案位置對嗎</td><td><code>index.html</code> 在第一層、圖片在 <code>images</code> 裡</td><td>回 A6</td></tr>
         <tr><td>5</td><td>網站更新完了嗎</td><td>路線 A：repo 的 <b>Actions</b> 頁籤出現綠色勾勾<br>路線 B：Netlify 的 <b>Deploys</b> 顯示 Published</td><td>黃色圈圈＝還在跑，再等 1–2 分鐘；紅色叉叉＝截圖帶到 W15</td></tr>
-        <tr><td>6</td><td>是不是瀏覽器記住舊畫面</td><td><span class="kbd">Ctrl</span>+<span class="kbd">F5</span>，或用無痕視窗、手機開</td><td>—</td></tr>
+        <tr><td>6</td><td>路線 B 是否已公開</td><td>Netlify 專案名稱旁沒有鎖頭（Private）；無痕視窗打開不會出現「This site is private」</td><td>專案首頁按 <b>Make public</b></td></tr>
+        <tr><td>7</td><td>是不是瀏覽器記住舊畫面</td><td><span class="kbd">Ctrl</span>+<span class="kbd">F5</span>，或用無痕視窗、手機開</td><td>—</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="good"><b>六項都對還是不行：</b>W15 面授就是部署除錯，帶著 repo 網址、網站網址和截圖來。</div>
+  <div class="good"><b>七項都對還是不行：</b>W15 面授就是部署除錯，帶著 repo 網址、網站網址和截圖來。</div>
 </section>
 
 <section class="slide" data-toc="附錄 A11 乙組：改文字、換照片" data-n="A11">
