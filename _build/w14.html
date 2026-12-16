@@ -155,7 +155,7 @@
           </tbody>
         </table>
   </div>
-  <div class="good"><b>到這一步，評量④已經有兩個網址可以交，這是保底。</b>接下來把內容換成你自己的。</div>
+  <div class="good"><b>到這一步，你的 repo 網址就可以交評量④了。</b>接下來把內容換成你自己的。</div>
 </section>
 
 <section class="slide" data-toc="14.9 示範②-甲組：換成自己的作品" data-n="14.9">
@@ -174,6 +174,7 @@
         <li>repo 首頁 → <b>Add file → Upload files</b>，進到 <code>my-site</code> <b>裡面</b>選取上述檔案，<b>拖</b>進瀏覽器。</li>
         <li>說明寫「換成我的 W13 作品」，選 <b>Commit directly to the main branch</b> → Commit changes。</li>
         <li>1–2 分鐘後開網站，<span class="kbd">Ctrl</span>+<span class="kbd">F5</span>。</li>
+        <li><b>刪掉用不到的範本圖片：</b>點進 <code>images</code> 裡的 <code>menu-1.jpg</code> 等範本圖 → 右上 <b>⋯</b> → <b>Delete file</b> → Commit changes。repo 才不會混著範本的舊圖。</li>
       </ol>
     </div>
     <div class="compare" style="grid-template-columns:1fr">
@@ -186,7 +187,7 @@
     └── images/</pre></div>
     </div>
   </div>
-  <div class="good"><b>逐步版：</b>附錄 A4–A6。範本留下用不到的圖片（<code>menu-1.jpg</code> 等）可照 A8 刪掉，留著也不影響網站。</div>
+  <div class="good"><b>逐步版：</b>附錄 A4–A6；刪檔細節見 A8。</div>
 </section>
 
 <section class="slide" data-toc="14.10 示範②-乙組：改文字、換照片" data-n="14.10">
@@ -198,25 +199,39 @@
       <h3 class="sec"><span>改文字</span></h3>
       <ol class="steps">
         <li>在 repo 點 <code>index.html</code> → 右上<b>鉛筆</b>圖示。</li>
-        <li><span class="kbd">Ctrl</span>+<span class="kbd">F</span> 搜尋 <code>TODO</code>，共 8 項（店名、標語、地址、商品、店主的話、營業時間、頁尾）。</li>
+        <li><span class="kbd">Ctrl</span>+<span class="kbd">F</span> 搜尋 <code>TODO</code>，共 8 項，對照下表逐項修改。</li>
+        <li><b>地址：</b>先在 Google Maps 搜尋店家，複製地址，貼到 <b>TODO-4</b>（<code>query=</code> 後面）和 <b>TODO-7</b> 兩處；郵遞區號可以刪掉。</li>
         <li>改完按右上 <b>Commit changes</b> → 選 main → 再按一次 Commit changes。</li>
       </ol>
     </div>
     <div class="card">
       <h3 class="sec"><span>換照片</span></h3>
       <ol class="steps">
+        <li><b>沒有自己的照片？</b>可請 Gemini 等 AI 工具生成三張<b>橫式</b>商品照。</li>
         <li>檔案總管 <b>檢視 → 顯示 → 勾選「副檔名」</b>。</li>
-        <li>照片改成和範本<b>一模一樣的檔名</b>：<code>menu-1.jpg</code>、<code>menu-2.jpg</code>、<code>menu-3.jpg</code>、<code>logo.png</code>。</li>
-        <li>在 repo <b>先點進 <code>images</code> 資料夾</b>，在資料夾裡按 Add file → Upload files，拖入照片。</li>
-        <li>Commit 選 main，1–2 分鐘後網站 <span class="kbd">Ctrl</span>+<span class="kbd">F5</span>。</li>
+        <li>改成和範本<b>一模一樣的檔名</b>：<code>menu-1.jpg</code>、<code>menu-2.jpg</code>、<code>menu-3.jpg</code>。<code>.jpeg</code> 要改成 <code>.jpg</code>，並刪掉檔名裡的 <code>(1)</code> 之類的括號。</li>
+        <li>在 repo <b>先點進 <code>images</code> 資料夾</b>，在資料夾裡按 Add file → Upload files，拖入照片 → Commit 選 main。</li>
+        <li>回到 <b>TODO-5</b>，把商品名稱、說明改成跟照片內容一致。</li>
       </ol>
     </div>
   </div>
-  <div class="grid2">
-    <div class="note"><b>常見錯誤：</b>檔名變成 <code>menu-1.jpg.jpg</code>（沒開副檔名）；在 repo 首頁直接拖，照片跑到最外層，沒取代 <code>images</code> 裡那張。</div>
-    <div class="good"><b>照片建議：</b>橫式、一張 1 MB 以內，範本會自動裁切。程式碼完全不用改。逐步版看附錄 A11。</div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th style="width:12%">TODO</th><th style="width:28%">位置</th><th>改什麼、注意什麼</th></tr></thead>
+      <tbody>
+        <tr><td>TODO-1</td><td>瀏覽器分頁標題</td><td><b>店名</b></td></tr>
+        <tr><td>TODO-2</td><td>左上角</td><td><b>店名</b>（短名稱）；小圖換 <code>images/logo.png</code></td></tr>
+        <tr><td>TODO-3</td><td>主視覺的大標題、標語</td><td><b>店名</b>＋一句話標語</td></tr>
+        <tr><td>TODO-4</td><td>「開啟地圖導航」按鈕</td><td><b>地址</b>：<code>query=</code> 後面換成 Google Maps 複製的地址</td></tr>
+        <tr><td>TODO-5</td><td>三項招牌商品</td><td>名稱、價格、說明，<b>要配合照片內容</b></td></tr>
+        <tr><td>TODO-6</td><td>店主的話</td><td>2–3 句品牌故事；署名裡的<b>店名</b>也要改</td></tr>
+        <tr><td>TODO-7</td><td>營業資訊</td><td>營業時間、<b>地址</b>（同 TODO-4）；營業時間改了，最下面 JavaScript 的時間也要改</td></tr>
+        <tr><td>TODO-8</td><td>頁尾</td><td>版權年份與<b>店名</b></td></tr>
+      </tbody>
+    </table>
   </div>
-  <div class="ai-callout"><b>能拿到幾分：</b>用範本上線、不扣分，最低 70 分；換成你自己的原創內容並延伸，可以到 90 分以上。</div>
+  <div class="note"><b>店名出現在 TODO-1、2、3、6、8 共五處，要全部一起改</b>，畫面上的店名才會全部換掉；只改左上角，主標題還會是原本的「十二席拉麵」。</div>
+  <div class="good"><b>常見錯誤：</b>檔名變成 <code>menu-1.jpg.jpg</code> 或 <code>menu-1 (1).jpeg</code>；在 repo 首頁直接拖，照片跑到最外層，沒取代 <code>images</code> 裡那張。逐步版看附錄 A11。</div>
 </section>
 
 <section class="slide" data-toc="14.11 跟做②：換內容並驗收" data-n="14.11">
@@ -226,8 +241,8 @@
     <ul class="chk card mini">
       <li><b>甲組：</b>上傳自己的作品，網站換成你的網頁</li>
       <li><b>乙組：</b>至少改完 TODO-1～TODO-3（店名、標語），換掉至少一張照片</li>
-      <li>電腦、手機各開一次網址</li>
-      <li>傳給一位朋友點開（確認不是只有你看得到）</li>
+      <li><small>建議（非評量④必要）：</small>電腦、手機各開一次網址</li>
+      <li><small>建議（非評量④必要）：</small>傳給一位朋友點開（確認不是只有你看得到）</li>
     </ul>
     <div class="scroll">
       <table>
@@ -247,6 +262,7 @@
   <div class="eyebrow"><span class="num">14.12</span><span class="kicker">Update Loop</span></div>
   <h2 class="title">之後怎麼更新網站</h2>
   <p class="lead">店開好之後一定還會再改。流程一樣是「上傳同名檔案，取代」：</p>
+  <p class="mini" style="color:var(--ink-3)">（本頁影片未逐條講解，供自學參考）</p>
   <div class="grid2">
     <div class="card brandcard"><div class="tag brand">甲組</div>
       <ol class="steps"><li>VS Code 修改、存檔</li><li>Live Server 預覽確認</li><li>repo → Upload files，<b>只傳改過的檔案</b></li><li>Commit，選 main</li></ol></div>
@@ -264,15 +280,13 @@
   <div class="eyebrow"><span class="num">14.13</span><span class="kicker">This Week's Task</span></div>
   <h2 class="title">本週任務：評量④</h2>
   <div class="ai-callout"><b>影片檢核點：</b>可以無限次重答，答對就通過，不扣分。</div>
-  <div class="card brandcard"><div class="tag brand">評量④ · 繳交網址</div>
-    <ol style="margin-top:8px">
-      <li><b>GitHub repo 網址</b>（必繳）：<code>https://github.com/帳號/repo名</code></li>
-      <li><b>公開網站網址</b>（擇一）：GitHub Pages 或 Netlify。兩個都有的話，註明哪一個是主網址</li>
+  <div class="card brandcard"><div class="tag brand">評量④ · 只繳交 GitHub repo 網址</div>
+    <ol class="steps" style="margin-top:8px">
+      <li>網址長這樣：<code>https://github.com/你的帳號/repo名稱</code></li>
+      <li>在哪裡複製：打開<b>自己的 repo 首頁</b>，複製瀏覽器<b>網址列</b>的網址。</li>
+      <li>交之前確認：用無痕視窗打開這個網址，看得到 repo 裡的<b>檔案清單</b>和下方的<b>說明欄（README）</b>。看不到通常是 repo 沒有設成 <b>Public</b>。</li>
     </ol></div>
-  <div class="grid2">
-    <div class="good"><b>繳交前自我檢查：</b>用無痕視窗打開網站網址，確認不用登入就看得到（路線 B 出現「This site is private」＝還沒按 Make public）。</div>
-    <div class="note"><b>評分：</b>用範本上線最低 70 分；換成自己的原創內容並延伸，可以到 90 分以上。</div>
-  </div>
+  <div class="note"><b>公開網站網址（GitHub Pages／Netlify）這次不用交，留到期末作業再交。</b>但建議這週就先讓網站上線，期末只要確認網址還打得開。</div>
 </section>
 
 <section class="slide" data-toc="14.14 下週銜接" data-n="14.14">
@@ -451,6 +465,7 @@ package.json、src/ 等  → AI Studio 的 React 空殼，不需要上傳</pre><
           <tr><td>多包了一層 <code>my-site/</code></td><td>進入 <code>my-site</code> 資料夾 → 右上 <b>…</b> → <b>Delete directory</b> → Commit；再照 A5 第 4 步「進入資料夾裡面全選」重傳。<br><small>找不到 Delete directory：repo 的 Settings 最下方 <b>Delete this repository</b>，照 A3 重建最快。</small></td></tr>
           <tr><td>傳了不需要的檔案（如 <code>screen.png</code>）</td><td>點該檔案 → 右上 <b>…</b> → <b>Delete file</b> → Commit changes</td></tr>
           <tr><td>圖片跑到最外層、沒進 <code>images</code></td><td>刪掉外層那張（同上），再照 A7「更新圖片」的方法傳進 <code>images</code></td></tr>
+          <tr><td>範本的 <code>menu-1.jpg</code> 等圖片還留在 <code>images</code></td><td>點該圖片 → 右上 <b>⋯</b> → <b>Delete file</b> → Commit changes</td></tr>
           <tr><td>漏傳檔案</td><td>再做一次 A5，只拖漏掉的檔案</td></tr>
         </tbody>
       </table>
@@ -511,6 +526,7 @@ package.json、src/ 等  → AI Studio 的 React 空殼，不需要上傳</pre><
 <section class="slide" data-toc="附錄 A9 三條守則：避免蓋掉自己的修改" data-n="A9">
   <div class="eyebrow"><span class="num">A9</span><span class="kicker">Three Rules</span></div>
   <h2 class="title">三條守則：避免改來改去、互相蓋掉</h2>
+  <p class="mini" style="color:var(--ink-3)">（本頁影片未講解，供自學參考）</p>
   <div class="grid3">
     <div class="card brandcard"><div class="tag brand">① 正本只有一份</div><p class="mini" style="margin-top:6px">甲組只在 VS Code 改；乙組只在 GitHub 網頁改。甲組在網頁上用鉛筆改了東西，下次從電腦上傳舊檔，<b>網頁上的修改就被蓋掉</b>，而且不會有任何警告。</p></div>
     <div class="card brandcard"><div class="tag brand">② 一律選 main</div><p class="mini" style="margin-top:6px">每次 Commit 都選 <b>Commit directly to the main branch</b>。選到另一個會多一條分支（名稱像 <code>帳號-patch-1</code>），網站不會更新。</p></div>
@@ -526,6 +542,7 @@ package.json、src/ 等  → AI Studio 的 React 空殼，不需要上傳</pre><
 <section class="slide" data-toc="附錄 A10 網站沒更新？快速檢查" data-n="A10">
   <div class="eyebrow"><span class="num">A10</span><span class="kicker">Quick Check</span></div>
   <h2 class="title">上傳了，網站卻沒變？依序檢查</h2>
+  <p class="mini" style="color:var(--ink-3)">（本頁影片未講解，供自學參考）</p>
   <div class="scroll">
     <table>
       <thead><tr><th>#</th><th>檢查</th><th>怎麼看</th><th>不對就……</th></tr></thead>
@@ -554,7 +571,7 @@ package.json、src/ 等  → AI Studio 的 React 空殼，不需要上傳</pre><
         <li>在自己的 repo 點 <code>index.html</code>。</li>
         <li>右上<b>鉛筆</b>圖示（Edit this file）。</li>
         <li>點一下程式碼區，按 <span class="kbd">Ctrl</span>+<span class="kbd">F</span> 搜尋 <code>TODO</code>。</li>
-        <li>依序修改：TODO-1 分頁標題、TODO-2 左上店名、TODO-3 主標題與標語、TODO-4 地圖地址、TODO-5 三項商品、TODO-6 店主的話、TODO-7 營業時間與地址、TODO-8 頁尾。<small>只改引號或標籤之間的文字，不要刪到 <code>&lt;</code> <code>&gt;</code> 符號。</small></li>
+        <li>依 14.10 的對照表修改。<b>店名在 TODO-1、2、3、6、8 五處</b>，要全部改；<b>地址在 TODO-4、TODO-7 兩處</b>，從 Google Maps 複製後貼上，郵遞區號可刪。<small>只改引號或標籤之間的文字，不要刪到 <code>&lt;</code> <code>&gt;</code> 符號。</small></li>
         <li>右上 <b>Commit changes</b> → 選 <b>Commit directly to the main branch</b> → 再按一次 <b>Commit changes</b>。</li>
         <li>1–2 分鐘後開網站，<span class="kbd">Ctrl</span>+<span class="kbd">F5</span>。</li>
       </ol>
@@ -563,12 +580,14 @@ package.json、src/ 等  → AI Studio 的 React 空殼，不需要上傳</pre><
       <h3 class="sec"><span>換照片（同名取代）</span></h3>
       <ol class="steps">
         <li>檔案總管上方 <b>檢視 → 顯示 → 勾選「副檔名」</b>。</li>
-        <li>確認照片是 <code>.jpg</code>。手機的 <code>.heic</code>、<code>.png</code> 改檔名沒用，要先轉檔（或用手機截圖再傳到電腦）。</li>
-        <li>改成範本的檔名：<code>menu-1.jpg</code>、<code>menu-2.jpg</code>、<code>menu-3.jpg</code>；左上小圖是 <code>logo.png</code>。<small>全小寫，不要多一個 <code>.jpg</code>。</small></li>
+        <li>沒有照片時，可請 Gemini 等 AI 工具生成三張橫式商品照。</li>
+        <li>確認照片是 <code>.jpg</code>：<code>.jpeg</code> 直接改成 <code>.jpg</code> 即可；手機的 <code>.heic</code>、<code>.png</code> 改檔名沒用，要先轉檔（或用手機截圖再傳到電腦）。</li>
+        <li>改成範本的檔名：<code>menu-1.jpg</code>、<code>menu-2.jpg</code>、<code>menu-3.jpg</code>；左上小圖是 <code>logo.png</code>。<small>全小寫，不要多一個 <code>.jpg</code>，也要刪掉下載時自動加上的 <code>(1)</code>。</small></li>
         <li>在 repo <b>點進 <code>images</code> 資料夾</b>。</li>
         <li><b>在資料夾裡</b>按 Add file → Upload files，拖入照片。</li>
         <li>Commit 選 main → Commit changes。</li>
         <li>點 <code>images</code> 確認：檔案數量沒有變多（變多代表檔名不同，沒取代到）。</li>
+        <li>回 <code>index.html</code> 的 TODO-5，把商品名稱、說明改成跟新照片一致。</li>
       </ol>
     </div>
   </div>
